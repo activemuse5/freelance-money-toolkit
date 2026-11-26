@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Freelance Money Toolkit — Freelance Rate, Invoice, Late Fee &amp; Salary Calculators</title>
+<meta name="description" content="Free freelance rate, invoice, late fee, salary-to-hourly, margin, EMI and compound interest calculators. No sign-up — everything runs in your browser.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b5d4f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Freelance Money Toolkit — Freelance Rate, Invoice, Late Fee & Salary Calculators">
+<meta property="og:description" content="Eight free money tools for freelancers and small businesses — six core calculators plus the Get Paid Kit. All calculations run locally in your browser — no sign-up, no input data collected.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Freelance Money Toolkit — Free Freelance Calculators">
+<meta name="twitter:description" content="Freelance rate, invoice, salary-to-hourly, margin, EMI and compound interest calculators. Free, client-side, no sign-up.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Freelance Money Toolkit","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free client-side calculators for freelancers and small businesses: freelance rate, invoice generator, salary to hourly, profit margin, loan EMI, compound interest, late fee calculator and payment reminder generator."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate my freelance rate?","acceptedAnswer":{"@type":"Answer","text":"Add your target annual income and annual business expenses, divide by what remains after your tax set-aside and profit buffer, then divide by your billable hours for the year. Example: ($60,000 + $3,000) divided by 0.7, divided by 1,175 billable hours, equals $76.60 per hour (about $77)."}},{"@type":"Question","name":"What does Net 30 mean on an invoice?","acceptedAnswer":{"@type":"Answer","text":"Net 30 means payment is due 30 calendar days after the invoice date — not 30 business days. If you issue an invoice on 26 November with Net 30 terms, the due date is 26 December. Always print the actual due date on the invoice as well as the term."}},{"@type":"Question","name":"How is a late fee on an invoice calculated?","acceptedAnswer":{"@type":"Answer","text":"It depends on the terms you agreed in advance. A percentage-per-month fee is: invoice amount × monthly rate × (days overdue ÷ 30). Example: $1,000 at 1.5% per month for 30 days equals a $15.00 fee. A flat fee is simply the agreed amount — for example $25 — added to the balance. Only charge a fee that was agreed in your contract or invoice terms beforehand."}},{"@type":"Question","name":"Is the Freelance Money Toolkit free, and is my data collected?","acceptedAnswer":{"@type":"Answer","text":"Yes, every tool is free with no sign-up. All calculations run locally in your browser — the numbers and text you type are not collected, stored on a server, or tracked by this page."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f2e9; --surface:#fffdf8; --surface2:#efe8d8; --ink:#17251f; --muted:#5b6b62; --line:#ddd3bd;
+  --teal:#0b5d4f; --teal2:#0f766e; --amber:#9a4a00; --amber-bg:#fef3c7; --green:#15803d; --red:#b91c1c;
+  --radius:18px; --shadow:0 10px 30px rgba(23,37,31,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1713; --surface:#18231e; --surface2:#1f2f27; --ink:#edf2ee; --muted:#a7b8ad; --line:#2e4438; --teal:#2dd4bf; --teal2:#2dd4bf; --amber:#fbbf24; --amber-bg:#2a2110; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+a{color:var(--teal)} button,input,select,textarea{font:inherit} button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:15px;display:flex;gap:8px;align-items:center}.brand b{background:var(--teal);color:#fff;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:JetBrains Mono,monospace}
+.nav{display:flex;gap:6px;flex-wrap:wrap;padding:2px}.nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:13px;font-weight:600;padding:10px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)} @media(max-width:760px){.topbar-inner{flex-wrap:wrap}.nav{width:100%}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 56px}
+.hero{padding:34px 0 18px;display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:end}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(38px,6vw,64px);line-height:.95;letter-spacing:-.03em;margin:8px 0 12px} h1 em{color:var(--teal);font-style:normal}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--amber)}
+.lede{font-size:18px;color:var(--muted);max-width:620px;margin:0}
+.hero-card{background:var(--ink);color:#fff;border-radius:20px;padding:20px} @media(prefers-color-scheme:dark){.hero-card{background:#e8f0e9;color:#122019}}
+.hero-card strong{font-size:28px;display:block;line-height:1}.hero-card p{opacity:.85;margin:8px 0 0;font-size:14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.pill{font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--surface);padding:8px 11px;border-radius:999px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 28px}@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.tool-link{text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:block}.tool-link:hover{border-color:var(--teal)} .tool-link span{font-size:22px}.tool-link h3{margin:8px 0 4px;font-size:16px}.tool-link p{margin:0;color:var(--muted);font-size:14px}
+section.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin:0 0 22px;scroll-margin-top:76px}
+section.tool h2{font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1.05;margin:4px 0 6px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 18px;max-width:720px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,transparent);padding:6px 8px;border-radius:999px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+label{font-size:13px;font-weight:700;display:block;margin:0 0 6px} .field{margin-bottom:14px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+.hint{font-size:12px;color:var(--muted);margin-top:5px}
+.result{background:var(--surface2);border-radius:14px;padding:18px;border:1px solid var(--line)}
+.big{font-family:JetBrains Mono,monospace;font-size:clamp(28px,4vw,38px);font-weight:700;line-height:1;color:var(--teal);letter-spacing:-.03em}
+.rows{margin-top:14px;display:grid;gap:8px}.row{display:flex;justify-content:space-between;gap:12px;border-top:1px dashed var(--line);padding-top:8px;font-size:14px}.row b{font-family:JetBrains Mono,monospace}
+.formula{font-size:13px;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:12px;border-radius:12px;margin-top:14px}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;background:var(--teal);color:#fff;min-height:48px}.btn.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)} .btn.amber{background:var(--amber);color:#111}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:14px} th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--line)} td{padding:8px 6px;border-bottom:1px solid var(--line)} td.num,th.num{text-align:right;font-family:JetBrains Mono,monospace}
+.invoice{border:1.5px solid var(--ink);border-radius:8px;padding:20px;background:#fff;color:#111} @media(prefers-color-scheme:dark){.invoice{background:#fff;color:#111}}
+.invoice h3{margin:0;font-size:26px;letter-spacing:-.02em}.inv-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:12px}
+.note{font-size:13px;color:var(--muted)}
+footer{color:var(--muted);font-size:14px;padding:10px 0 30px} .status{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}@media(max-width:700px){.status{grid-template-columns:1fr 1fr}} .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{font-size:20px;display:block}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.nav a{display:inline-flex;align-items:center;min-height:44px}
+.legal-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:820px){.legal-grid{grid-template-columns:1fr}}
+.legal-grid h3{margin:0 0 6px;font-size:17px}.legal-grid p{color:var(--muted);margin:0 0 12px;font-size:15px}
+.legal-grid ul{color:var(--muted);margin:0 0 12px;padding-left:20px;font-size:15px}.legal-grid li{margin-bottom:6px}
+.footer-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.footer-nav a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}.footer-nav a:hover{border-color:var(--teal);color:var(--teal)}
+.last-updated{font-size:13px;color:var(--muted)}
+.start-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 8px}@media(max-width:760px){.start-grid{grid-template-columns:1fr}}
+.start-card{text-decoration:none;color:var(--ink);background:var(--surface);border:2px solid var(--teal);border-radius:16px;padding:18px;display:block}
+.start-card span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--amber)}
+.start-card h3{margin:8px 0 6px;font-size:19px}.start-card p{margin:0 0 10px;color:var(--muted);font-size:14px}.start-card b{color:var(--teal)}
+.guide-body{max-width:760px}.guide-body p{color:var(--muted);margin:0 0 14px}.guide-body p strong,.guide-body li strong{color:var(--ink)}
+.guide-body h3{margin:22px 0 8px;font-size:19px}.guide-body ul,.guide-body ol{color:var(--muted);margin:0 0 14px;padding-left:22px}.guide-body li{margin-bottom:7px}
+.example{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 16px}
+.example p{margin:0 0 8px;color:var(--ink)}.example p:last-child{margin-bottom:0}.example .mono{font-family:JetBrains Mono,monospace;font-size:14px}
+.guide-cta{background:color-mix(in srgb,var(--teal) 9%,transparent);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:20px}
+.guide-cta p{margin:0;color:var(--ink)}
+table.terms-table td:first-child{font-weight:700;white-space:nowrap}
+.faq-item{border-top:1px solid var(--line);padding:14px 0}.faq-item:first-of-type{border-top:0}
+.faq-item h3{margin:0 0 6px;font-size:17px}.faq-item p{margin:0;color:var(--muted);max-width:760px}
+textarea{resize:vertical}
+@media print{ .topbar,.hero,.grid,.no-print,section.tool:not(#invoice){display:none!important} body{background:#fff} .wrap{max-width:none} section#invoice{border:0;box-shadow:none} }
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><div class="brand"><b aria-hidden="true">$</b> Freelance Money Toolkit</div><nav class="nav" aria-label="Tools"><a href="#rate">Rate</a><a href="#invoice">Invoice</a><a href="#salary">Salary ↔ Hourly</a><a href="#margin">Margin</a><a href="#emi">Loan / EMI</a><a href="#compound">Compound</a><a href="#getpaid">Get Paid Kit</a><a href="#guides">Guides</a><a href="#about">About</a></nav></div></header>
+
+<div class="wrap" id="main">
+  <div class="hero">
+    <div>
+      <div class="kicker">Business 01 • Free • No sign-up • Runs in your browser</div>
+      <h1>Price your work.<br><em>Get paid properly.</em></h1>
+      <p class="lede">Eight practical money tools for freelancers and small businesses — six core calculators plus the Get Paid Kit. Work out a sustainable hourly rate, send a clean invoice, check your margin, plan loans and savings, and follow up late payments. Nothing you type leaves this page.</p>
+      <div class="pills"><span class="pill">✓ 100% client-side</span><span class="pill">✓ No account needed</span><span class="pill">✓ $0 to use</span><span class="pill">✓ Formulas shown, not hidden</span></div>
+    </div>
+    <div class="hero-card"><span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800">Start here — recommended first step</span><strong style="margin-top:10px">What should you actually charge?</strong><p>Most freelancers underprice by forgetting holidays, tax, expenses and non-billable time. The rate calculator below fixes that in under a minute.</p><p><a href="#rate" style="color:inherit;font-weight:800">Calculate my rate →</a></p></div>
+  </div>
+
+  <div class="status" aria-label="Toolkit facts">
+    <div class="stat"><b>8</b><span>working tools — 6 core + Get Paid Kit</span></div>
+    <div class="stat"><b>$0</b><span>cost — no paywall, no trial</span></div>
+    <div class="stat"><b>0</b><span>data sent to a server</span></div>
+    <div class="stat"><b>4</b><span>currencies: $, €, £, ₹</span></div>
+  </div>
+
+  <h2 style="font-family:Fraunces,Georgia,serif;font-size:26px;margin:22px 0 10px;letter-spacing:-.02em">Start here — pick your situation</h2>
+  <div class="start-grid">
+    <a class="start-card" href="#rate"><span>Step 1 · Pricing</span><h3>Price your work</h3><p>Not sure what to charge? Turn the income you need into a sustainable hourly and day rate that covers tax, expenses and time off.</p><b>Calculate my rate →</b></a>
+    <a class="start-card" href="#invoice"><span>Step 2 · Billing</span><h3>Invoice a client</h3><p>Build a clean invoice with line items, clear payment terms and an exact due date — then download it and send it.</p><b>Create an invoice →</b></a>
+    <a class="start-card" href="#getpaid"><span>Step 3 · Getting paid</span><h3>Chasing a late payment</h3><p>An invoice past its due date? Work out any late fee from your own agreed terms and generate a firm, professional reminder.</p><b>Open the Get Paid Kit →</b></a>
+  </div>
+
+  <div class="grid">
+    <a class="tool-link" href="#rate"><span>◷</span><h3>Freelance Rate Calculator</h3><p>Turn a target income into an hourly &amp; day rate that covers time off, tax and costs.</p></a>
+    <a class="tool-link" href="#invoice"><span>▭</span><h3>Invoice Generator</h3><p>Build a tidy invoice with line items, tax and totals — then download it to send.</p></a>
+    <a class="tool-link" href="#salary"><span>⇄</span><h3>Salary ↔ Hourly</h3><p>Compare a job offer with freelance work on a like-for-like hourly basis.</p></a>
+    <a class="tool-link" href="#margin"><span>%</span><h3>Profit Margin Calculator</h3><p>Margin, markup and the selling price you need for a target margin.</p></a>
+    <a class="tool-link" href="#emi"><span>⌂</span><h3>Loan / EMI Calculator</h3><p>Monthly payment, total interest and total cost for any loan.</p></a>
+    <a class="tool-link" href="#compound"><span>↗</span><h3>Compound Interest</h3><p>See how regular contributions grow, year by year.</p></a>
+    <a class="tool-link" href="#getpaid"><span>✉</span><h3>Get Paid Kit — New</h3><p>Work out a late fee from your own agreed terms, and generate a polite-but-firm payment reminder for any stage.</p></a>
+    <a class="tool-link" href="#invoice"><span>◷</span><h3>Invoice payment terms</h3><p>Now built into the Invoice Generator: pick Due on receipt, Net 7–60 or custom days and the due date is worked out for you.</p></a>
+  </div>
+
+  <!-- RATE -->
+  <section class="tool" id="rate">
+    <span class="tag">Tool 01 — Pricing</span><h2>Freelance rate calculator</h2>
+    <p class="sub">Enter what you want to take home. We add your business costs, remove holidays and non-billable time, then account for tax and a profit buffer — so the rate actually sustains you.</p>
+    <div class="cols">
+      <div>
+        <div class="field"><label for="r-income">Target take-home income / year</label><input id="r-income" type="number" value="60000" min="0" step="500"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="field"><label for="r-currency">Currency</label><select id="r-currency"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div>
+          <div class="field"><label for="r-expenses">Business expenses / month</label><input id="r-expenses" type="number" value="250" min="0"></div>
+          <div class="field"><label for="r-weeks-off">Weeks off per year</label><input id="r-weeks-off" type="number" value="5" min="0" max="30"></div>
+          <div class="field"><label for="r-hours">Billable hours / week</label><input id="r-hours" type="number" value="25" min="1" max="60"><div class="hint">Only client-billable hours — not admin, marketing or emails.</div></div>
+          <div class="field"><label for="r-tax">Estimated tax (%)</label><input id="r-tax" type="number" value="20" min="0" max="60"></div>
+          <div class="field"><label for="r-margin">Profit / savings buffer (%)</label><input id="r-margin" type="number" value="10" min="0" max="50"></div>
+        </div>
+        <div class="field"><label for="r-project-hours">Optional: quote a project — estimated hours</label><input id="r-project-hours" type="number" value="20" min="0"></div>
+      </div>
+      <div>
+        <div class="result"><div style="font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Your sustainable rate</div><div class="big" id="r-rate">$0 / hr</div><div class="rows" id="r-rows"></div></div>
+        <div class="formula"><strong>How it works:</strong> Billable hours = (52 − weeks off) × billable hrs/week. Revenue needed = (take-home + annual expenses) ÷ (1 − tax% − buffer%). Rate = revenue needed ÷ billable hours. Day rate = hourly × 8.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVOICE -->
+  <section class="tool" id="invoice">
+    <span class="tag">Tool 02 — Getting paid</span><h2>Invoice generator</h2>
+    <p class="sub">Fill in your details, add line items, then download the invoice file to send to your client. Your details are never uploaded.</p>
+    <div class="cols no-print">
+      <div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="field"><label for="i-from">Your name / business</label><input id="i-from" value="Alex Studio" oninput="renderInvoice()"></div>
+          <div class="field"><label for="i-to">Client name</label><input id="i-to" value="Client Company Ltd" oninput="renderInvoice()"></div>
+          <div class="field"><label for="i-num">Invoice number</label><input id="i-num" value="INV-001" oninput="renderInvoice()"></div>
+          <div class="field"><label for="i-currency">Currency</label><select id="i-currency" onchange="renderInvoice()"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div>
+          <div class="field"><label for="i-date">Issue date</label><input id="i-date" type="date" oninput="applyTerms()"></div>
+          <div class="field"><label for="i-due">Due date</label><input id="i-due" type="date" oninput="renderInvoice()"><div class="hint">Set automatically from the payment terms below — you can still adjust it directly.</div></div>
+          <div class="field"><label for="i-terms">Payment terms</label><select id="i-terms" onchange="applyTerms()"><option value="receipt">Due on receipt</option><option value="7">Net 7</option><option value="14" selected>Net 14</option><option value="30">Net 30</option><option value="60">Net 60</option><option value="custom">Custom days…</option></select></div>
+          <div class="field"><label for="i-terms-days">Custom days (if chosen)</label><input id="i-terms-days" type="number" value="21" min="0" max="365" disabled oninput="applyTerms()"></div>
+          <div class="field" style="grid-column:1/-1"><label for="i-latefee">Late-fee terms line (optional, editable)</label><textarea id="i-latefee" rows="3" oninput="renderInvoice()">Payment terms as above. A late fee may apply to overdue balances, as set out in our agreed contract terms.</textarea><div class="hint">Shown on the invoice exactly as written. Only include a late fee here if your contract or agreed terms actually provide for one.</div></div>
+          <div class="field"><label for="i-tax">Tax / VAT (%)</label><input id="i-tax" type="number" value="0" min="0" oninput="renderInvoice()"></div>
+          <div class="field"><label for="i-disc">Discount (%)</label><input id="i-disc" type="number" value="0" min="0" oninput="renderInvoice()"></div>
+        </div>
+        <div id="items"></div>
+        <div class="btnrow"><button class="btn secondary" onclick="addItem()">+ Add line item</button><button class="btn" onclick="downloadInvoice()">Download invoice (.html)</button></div>
+        <p class="hint">Tip: open the downloaded file in any browser and use its Print → Save as PDF option for a PDF you can email to your client.</p>
+      </div>
+      <div><div class="invoice" id="invoice-preview"></div></div>
+    </div>
+    <div class="invoice" id="invoice-print" style="display:none"></div>
+  </section>
+
+  <!-- GET PAID KIT -->
+  <section class="tool" id="getpaid">
+    <span class="tag">New — Get Paid Kit</span><h2>Get paid kit: late fees &amp; reminders</h2>
+    <p class="sub">Two tools for the awkward part of freelancing — an invoice that has gone past its due date. Work out what a late fee comes to under the terms <em>you</em> agreed, then send a reminder that matches how overdue it is. Everything is generated on this page; nothing is sent anywhere.</p>
+
+    <h3 style="margin:6px 0 4px;font-size:20px">Late-fee calculator</h3>
+    <p class="sub" style="margin-bottom:14px">Enter the fee basis from your own contract or the payment terms on your invoice — for example a flat fee, or a percentage per month or per day.</p>
+    <div class="cols">
+      <div>
+        <div class="field"><label for="lf-amount">Invoice amount</label><input id="lf-amount" type="number" value="1000" min="0"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="field"><label for="lf-currency">Currency</label><select id="lf-currency"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div>
+          <div class="field"><label for="lf-type">Late-fee type</label><select id="lf-type"><option value="flat">Flat fee</option><option value="month">% per month</option><option value="day">% per day</option></select></div>
+          <div class="field"><label for="lf-due">Invoice due date</label><input id="lf-due" type="date"></div>
+          <div class="field"><label for="lf-paid">Date paid (or today)</label><input id="lf-paid" type="date"></div>
+        </div>
+        <div class="field"><label for="lf-rate" id="lf-rate-label">Fee amount (from your agreed terms)</label><input id="lf-rate" type="number" min="0" step="0.01" placeholder="Enter the fee from your own agreed terms"><div class="hint" id="lf-rate-hint">This field is blank on purpose — enter the fee from your own agreed terms, e.g. enter 25 for a $25 flat fee, or 1.5 if your terms say 1.5% per month. There is no standard rate.</div></div>
+      </div>
+      <div>
+        <div class="result"><div style="font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Total now due</div><div class="big" id="lf-big">$0</div><div class="rows" id="lf-rows"></div></div>
+        <div class="formula"><strong>Important — please read:</strong> This calculator works only from the terms <em>you</em> enter. Whether you can charge a late fee at all, and how much, depends on your own contract or agreed invoice terms and on the law where you and your client are based. It does <strong>not</strong> apply any statutory rate, and nothing here says you are legally entitled to a fee. This is not legal advice — if a fee is disputed, check your contract wording or take local advice before relying on it.</div>
+      </div>
+    </div>
+
+    <h3 style="margin:26px 0 4px;font-size:20px">Payment reminder generator</h3>
+    <p class="sub" style="margin-bottom:14px">Pick the stage that fits, check the wording, then copy it into your email. The tone firms up by stage but stays professional throughout — no threats, and no legal claims are invented for you.</p>
+    <div class="cols">
+      <div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="field"><label for="rm-client">Client name</label><input id="rm-client" value="Client Company Ltd" oninput="genReminder()"></div>
+          <div class="field"><label for="rm-from">Your name / business</label><input id="rm-from" value="Alex Studio" oninput="genReminder()"></div>
+          <div class="field"><label for="rm-num">Invoice number</label><input id="rm-num" value="INV-001" oninput="genReminder()"></div>
+          <div class="field"><label for="rm-currency">Currency</label><select id="rm-currency" onchange="genReminder()"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div>
+          <div class="field"><label for="rm-amount">Amount due</label><input id="rm-amount" type="number" value="1455" min="0" oninput="genReminder()"></div>
+          <div class="field"><label for="rm-due">Invoice due date</label><input id="rm-due" type="date" oninput="genReminder()"></div>
+        </div>
+        <div class="field"><label for="rm-stage">Reminder stage</label><select id="rm-stage" onchange="genReminder()"><option value="before">Friendly — before / on the due date</option><option value="week1">1 week overdue</option><option value="week2">2 weeks overdue</option><option value="final">Final notice</option></select></div>
+        <p class="hint">Tip: if a late fee applies under your agreed terms, work it out with the calculator above and add the updated total to your email yourself — the templates deliberately don't assume one applies.</p>
+      </div>
+      <div>
+        <div class="field"><label for="rm-output">Your reminder email</label><textarea id="rm-output" rows="14" readonly></textarea></div>
+        <div class="btnrow" style="margin-top:0"><button class="btn" onclick="copyReminder()">Copy email</button><span class="note" id="rm-status" role="status" aria-live="polite"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALARY -->
+  <section class="tool" id="salary">
+    <span class="tag">Tool 03 — Compare offers</span><h2>Salary ↔ hourly converter</h2>
+    <p class="sub">Compare a salaried offer with freelance income honestly — using the hours and weeks you actually work.</p>
+    <div class="cols">
+      <div>
+        <div class="field"><label for="s-mode">Convert</label><select id="s-mode"><option value="toHourly">Annual salary → hourly</option><option value="toSalary">Hourly rate → annual</option></select></div>
+        <div class="field"><label for="s-amount" id="s-amount-label">Annual salary</label><input id="s-amount" type="number" value="65000" min="0"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label for="s-hours">Hours / week</label><input id="s-hours" type="number" value="40" min="1"></div><div class="field"><label for="s-weeks">Weeks / year</label><input id="s-weeks" type="number" value="52" min="1" max="52"></div></div>
+        <div class="field"><label for="s-currency">Currency</label><select id="s-currency"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div>
+      </div>
+      <div><div class="result"><div style="font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Equivalent</div><div class="big" id="s-big">$0</div><div class="rows" id="s-rows"></div></div><div class="formula"><strong>Note:</strong> A salary often includes paid leave, pension and benefits. Freelance rates usually need to be 20–40% higher to match the same total package — use the rate calculator above to check.</div></div>
+    </div>
+  </section>
+
+  <!-- MARGIN -->
+  <section class="tool" id="margin">
+    <span class="tag">Tool 04 — Profitability</span><h2>Profit margin &amp; markup</h2>
+    <p class="sub">Margin and markup are not the same thing. This shows both — plus the price you need to hit a target margin.</p>
+    <div class="cols">
+      <div>
+        <div class="field"><label for="m-cost">Cost to deliver (per unit / project)</label><input id="m-cost" type="number" value="400" min="0"></div>
+        <div class="field"><label for="m-revenue">Selling price / revenue</label><input id="m-revenue" type="number" value="650" min="0"></div>
+        <div class="field"><label for="m-target">Target margin for price check (%)</label><input id="m-target" type="number" value="40" min="0" max="95"></div>
+        <div class="field"><label for="m-currency">Currency</label><select id="m-currency"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div>
+      </div>
+      <div><div class="result"><div style="font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Gross margin</div><div class="big" id="m-big">0%</div><div class="rows" id="m-rows"></div></div><div class="formula"><strong>Formulas:</strong> Margin = (Revenue − Cost) ÷ Revenue. Markup = (Revenue − Cost) ÷ Cost. Price for target margin = Cost ÷ (1 − target%).</div></div>
+    </div>
+  </section>
+
+  <!-- EMI -->
+  <section class="tool" id="emi">
+    <span class="tag">Tool 05 — Borrowing</span><h2>Loan / EMI calculator</h2>
+    <p class="sub">See the real cost of a loan before you sign — monthly payment, total interest, and how much of your money goes to the lender.</p>
+    <div class="cols">
+      <div>
+        <div class="field"><label for="e-principal">Loan amount</label><input id="e-principal" type="number" value="15000" min="0"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label for="e-rate">Interest rate (% / year)</label><input id="e-rate" type="number" value="8.5" step="0.1" min="0"></div><div class="field"><label for="e-years">Term (years)</label><input id="e-years" type="number" value="4" min="0.25" step="0.25"></div></div>
+        <div class="field"><label for="e-currency">Currency</label><select id="e-currency"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div>
+        <svg id="emi-chart" viewBox="0 0 320 28" width="100%" height="28" role="img" aria-label="Principal versus interest bar" style="border-radius:8px;overflow:hidden"><rect width="320" height="28" fill="#ddd3bd"></rect></svg><p class="hint">Bar: teal = you repay the amount borrowed · amber = interest on top.</p>
+      </div>
+      <div><div class="result"><div style="font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Monthly payment (EMI)</div><div class="big" id="e-big">$0</div><div class="rows" id="e-rows"></div></div><div class="formula"><strong>Formula:</strong> EMI = P × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1), where r is the monthly rate and n is months. Excludes fees, insurance and early-repayment charges — check your lender's total cost.</div></div>
+    </div>
+  </section>
+
+  <!-- COMPOUND -->
+  <section class="tool" id="compound">
+    <span class="tag">Tool 06 — Saving &amp; investing</span><h2>Compound interest calculator</h2>
+    <p class="sub">What regular saving actually becomes over time — with your contributions separated from growth, so the picture stays honest.</p>
+    <div class="cols">
+      <div>
+        <div class="field"><label for="c-principal">Starting amount</label><input id="c-principal" type="number" value="5000" min="0"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label for="c-monthly">Monthly contribution</label><input id="c-monthly" type="number" value="200" min="0"></div><div class="field"><label for="c-rate">Annual return (%)</label><input id="c-rate" type="number" value="7" step="0.1"></div><div class="field"><label for="c-years">Years</label><input id="c-years" type="number" value="15" min="1" max="50"></div><div class="field"><label for="c-currency">Currency</label><select id="c-currency"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div></div>
+        <div style="overflow:auto"><table><thead><tr><th>Year</th><th class="num">You put in</th><th class="num">Value</th></tr></thead><tbody id="c-table"></tbody></table></div>
+      </div>
+      <div><div class="result" role="status" aria-live="polite" aria-label="Compound interest result"><div style="font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Projected value</div><p class="big" id="c-big" style="margin:0">$0</p><div class="rows" id="c-rows"></div></div><svg id="c-chart" viewBox="0 0 340 140" width="100%" height="150" role="img" aria-label="Growth chart" style="margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px"></svg><div class="formula"><strong>Important:</strong> This is a projection using a fixed return you enter — real investments vary and can fall. It is an illustration, not a promise or financial advice.</div></div>
+    </div>
+  </section>
+
+  <!-- GUIDES -->
+  <section class="tool" id="guides">
+    <span class="tag">Guides</span><h2>Guides: pricing, payment terms &amp; getting paid</h2>
+    <p class="sub">Three short, practical guides that explain the thinking behind the tools above — each one ends with the calculator that does the maths for you.</p>
+    <div class="start-grid">
+      <a class="start-card" href="#guide-freelance-rate"><span>Guide 1 · Pricing</span><h3>How to calculate your freelance rate</h3><p>The formula, a worked example with real numbers, and why dividing a salary by 2,080 undercharges you.</p><b>Read the guide →</b></a>
+      <a class="start-card" href="#guide-payment-terms"><span>Guide 2 · Billing</span><h3>Invoice payment terms explained</h3><p>What Net 7, Net 14, Net 30 and due-on-receipt actually mean, in calendar days, with dated examples.</p><b>Read the guide →</b></a>
+      <a class="start-card" href="#guide-late-fees"><span>Guide 3 · Getting paid</span><h3>Late fees &amp; reminder emails</h3><p>How to work out a late fee from terms you agreed — and the reminder emails to send before you charge one.</p><b>Read the guide →</b></a>
+    </div>
+  </section>
+
+  <section class="tool" id="guide-freelance-rate">
+    <span class="tag">Guide 1 — Pricing</span><h2>How to calculate your freelance rate (formula + worked example)</h2>
+    <div class="guide-body">
+      <p>If you are wondering how much you should charge as a freelancer, the most common shortcut is also the most expensive one: take a salary, divide it by 2,080 working hours, and call the result your hourly rate. It undercharges you three times over. A salary quietly includes paid holidays, an employer covering part of your tax and benefits, and payment for every hour you sit at the desk — including the admin, marketing and email hours nobody bills for as a freelancer. Your rate has to cover all of that itself.</p>
+      <h3>The formula</h3>
+      <ol>
+        <li><strong>Start with the income you need</strong> — the take-home pay you want for the year, before tax.</li>
+        <li><strong>Add your annual business expenses</strong> — software, equipment, insurance, accounting, your phone and workspace.</li>
+        <li><strong>Gross it up for tax and a buffer</strong> — divide by (1 − tax set-aside − profit buffer). If you set aside 20% for tax and 10% as a profit and savings buffer, you divide by 0.7. That gives the revenue your business actually has to bring in.</li>
+        <li><strong>Count only billable hours</strong> — weeks you will actually work, multiplied by the hours per week a client will pay for. Holidays, sick days, quoting, invoicing and business development are not billable.</li>
+        <li><strong>Divide revenue by billable hours.</strong> That is your sustainable hourly rate — the floor below which you are subsidising your clients.</li>
+      </ol>
+      <div class="example">
+        <p><strong>Worked example — the same numbers the calculator above starts with:</strong></p>
+        <p class="mono">Target income $60,000 + expenses $3,000 a year = $63,000</p>
+        <p class="mono">$63,000 ÷ 0.7 (30% set aside for tax and buffer) = $90,000 revenue needed</p>
+        <p class="mono">Billable hours: 47 working weeks × 25 billable hours = 1,175 hours</p>
+        <p class="mono">$90,000 ÷ 1,175 = <strong>$76.60 per hour — about $77</strong></p>
+        <p>Compare that with the salary shortcut: $60,000 ÷ 2,080 = $28.85 an hour. The gap between $28.85 and $76.60 is not greed — it is holidays, tax, expenses and unpaid admin, priced in honestly.</p>
+      </div>
+      <h3>Counting billable hours honestly</h3>
+      <p>Most freelancers who track their time find that only part of a working week is billable — the rest goes on finding work, quoting, revisions discussions, invoicing and keeping the business running. Set your billable hours to what you can genuinely sell, not the hours you are at your desk. Being optimistic here is the single easiest way to end up with a rate that looks fine and pays badly.</p>
+      <h3>Your floor rate is not your market rate</h3>
+      <p>The formula gives you a <strong>floor</strong>: the minimum you must average to make freelancing sustainable. What you actually quote can be higher, based on your specialism, experience and demand for your work — and for fixed-price projects it should be, because projects carry scope risk. Use the floor to judge offers, not as a ceiling. Two practical conversions: your <strong>day rate</strong> is your hourly rate × 8, and a <strong>project quote</strong> is your hourly rate × a realistic hour estimate, plus time for revisions and communication stated separately.</p>
+      <h3>Comparing with a salary?</h3>
+      <p>If you are weighing freelance work against a job offer, do not compare your rate with the salary's hourly equivalent directly — the salary includes paid leave and benefits your rate has to fund. Run both numbers: convert the salary with the Salary ↔ Hourly converter, then check what freelance rate would genuinely match it using the method above.</p>
+      <div class="guide-cta"><p><strong>Do it with your own numbers:</strong> the <a href="#rate">Freelance Rate Calculator</a> runs this exact formula with your income, expenses, tax set-aside and billable hours — and shows a day rate and project quote too. Comparing against a job offer? Use the <a href="#salary">Salary ↔ Hourly converter</a> alongside it.</p></div>
+    </div>
+  </section>
+
+  <section class="tool" id="guide-payment-terms">
+    <span class="tag">Guide 2 — Billing</span><h2>Invoice payment terms for freelancers: Net 7, Net 14, Net 30 and due-on-receipt explained</h2>
+    <div class="guide-body">
+      <p>Payment terms are simply the agreement about when an invoice gets paid. They belong in your contract or proposal <em>before</em> work starts, and again on the invoice itself. Terms agreed afterwards — or never agreed at all — are the root of most late-payment problems, because there is nothing clear to point to when a due date passes.</p>
+      <h3>What the common terms mean</h3>
+      <p>All of these count <strong>calendar days, not business days</strong>, and the clock starts on the <strong>invoice date</strong> — the date the invoice is issued — unless your agreement says otherwise.</p>
+      <table class="terms-table">
+        <thead><tr><th>Term</th><th>What it means</th><th>Often suits</th></tr></thead>
+        <tbody>
+          <tr><td>Due on receipt</td><td>Payable as soon as the client receives the invoice.</td><td>Small jobs, new clients, deposits and final balances.</td></tr>
+          <tr><td>Net 7</td><td>Due 7 calendar days after the invoice date.</td><td>Short projects and regular clients with fast payment runs.</td></tr>
+          <tr><td>Net 14</td><td>Due 14 calendar days after the invoice date.</td><td>A practical default for many freelancers — firm but reasonable.</td></tr>
+          <tr><td>Net 30</td><td>Due 30 calendar days after the invoice date.</td><td>Larger companies whose finance teams pay on monthly cycles.</td></tr>
+          <tr><td>Net 60</td><td>Due 60 calendar days after the invoice date.</td><td>Big organisations with slow cycles — price the wait in, or negotiate.</td></tr>
+        </tbody>
+      </table>
+      <div class="example">
+        <p><strong>Worked example — an invoice issued on 26 November 2026:</strong></p>
+        <p class="mono">Due on receipt → due 26 November 2026 · Net 7 → 3 December 2026</p>
+        <p class="mono">Net 14 → 10 December 2026 · Net 30 → 26 December 2026 · Net 60 → 25 January 2027</p>
+        <p>Note that Net 30 lands on 26 December — weekends and holidays still count, because these are calendar days. That is exactly why the next point matters.</p>
+      </div>
+      <h3>Always state the actual due date, not just the term</h3>
+      <p>"Net 30" on its own forces your client to do arithmetic, and gives them room to count from the wrong date — when they received it, when the work was delivered, or when their finance team processed it. Printing <strong>"Due: 26 December 2026"</strong> next to the term removes all doubt. The invoice generator on this page does this for you: pick a term and it calculates the due date from the issue date automatically, and prints both on the invoice.</p>
+      <h3>Choosing your default term</h3>
+      <p>Shorter terms mean better cash flow but can clash with how bigger clients pay — many only run payments weekly or monthly, so a Net 7 invoice may still land in the next run. A common freelancer pattern is Net 14 as a default, due-on-receipt for small or first jobs, and a deposit (for example a percentage up front, or milestone payments on longer projects) whenever the work spans more than a few weeks. If a client insists on Net 60 or longer, that is a financing decision you are making for them — it is reasonable to reflect it in your price or ask for a deposit.</p>
+      <h3>When they still pay late</h3>
+      <p>Clear terms and an explicit due date prevent most lateness, but not all of it. If an invoice does go overdue, the next guide covers how late fees work and the reminder emails to send — in the right order.</p>
+      <div class="guide-cta"><p><strong>Put it on your next invoice:</strong> the <a href="#invoice">Invoice Generator</a> has the payment-terms selector built in — choose Due on receipt, Net 7, 14, 30, 60 or your own number of days, and the due date is worked out and printed for you. If an invoice is already overdue, read <a href="#guide-late-fees">Guide 3: late fees and reminder emails</a>.</p></div>
+    </div>
+  </section>
+
+  <section class="tool" id="guide-late-fees">
+    <span class="tag">Guide 3 — Getting paid</span><h2>Late fees on invoices: how to calculate them — and the reminder emails to send first</h2>
+    <div class="guide-body">
+      <p><strong>First, the honest part.</strong> A late fee is only workable if it was agreed in advance — in your contract, proposal or the payment terms on the invoice — before the work was done. You generally cannot invent a fee after an invoice goes unpaid and expect it to hold up. What follows explains how to calculate a fee from terms you <em>did</em> agree. It is general information about the maths, not legal advice, and it makes no claim about any statutory rate: whether a fee is enforceable, and what rules apply, depends on your agreement and the law where you and your client are based.</p>
+      <h3>The three ways late fees are usually written</h3>
+      <ul>
+        <li><strong>Flat fee</strong> — a fixed amount added once an invoice is overdue. Simple and predictable.</li>
+        <li><strong>Percentage per month</strong> — a percentage of the overdue balance for each month (or part-month, pro-rata) it stays unpaid.</li>
+        <li><strong>Percentage per day</strong> — a small daily percentage of the overdue balance.</li>
+      </ul>
+      <div class="example">
+        <p><strong>Worked examples — the same maths the calculator in the Get Paid Kit runs:</strong></p>
+        <p class="mono">Percentage per month: $1,000 × 1.5% × (30 days ÷ 30) = <strong>$15.00 fee</strong> → $1,015.00 total due</p>
+        <p class="mono">Flat fee: $1,000 + $25 agreed flat fee = <strong>$1,025.00 total due</strong></p>
+        <p class="mono">Percentage per day: $1,000 × 0.05% × 10 days = <strong>$5.00 fee</strong> → $1,005.00 total due</p>
+        <p>For part-months, the per-month method is usually calculated pro-rata — days overdue ÷ 30 — which is what the calculator here does. Whatever method your terms use, write it the same way in your contract and on your invoices so there is no ambiguity later.</p>
+      </div>
+      <h3>Send the reminders first — in this order</h3>
+      <p>Most late invoices are admin failures, not refusals to pay, so a fee should rarely be the first move. A sequence that works, and keeps the relationship intact:</p>
+      <ol>
+        <li><strong>Friendly reminder — on or just before the due date.</strong> A short note with the invoice attached again, in case it never reached the right person.</li>
+        <li><strong>One week overdue.</strong> Polite follow-up naming the invoice number, amount and original due date, and asking when payment is scheduled.</li>
+        <li><strong>Two weeks overdue.</strong> Firmer: ask for payment this week or an explanation today, and — if your agreed terms include one — mention that a late fee will be calculated on the overdue balance as set out in those terms.</li>
+        <li><strong>Final notice.</strong> A clear deadline, an invitation to raise any genuine problem, and the consequence that is actually in your agreed terms — for example pausing further work until the balance is settled. No invented legal threats.</li>
+      </ol>
+      <p>Whatever stage you are at, every reminder should contain the same essentials: the invoice number, the amount, the original due date, how many days overdue it now is, and how to pay. Vague emails get vague responses; specific ones get paid.</p>
+      <div class="guide-cta"><p><strong>Run your numbers and send the email:</strong> the <a href="#getpaid">Get Paid Kit</a> has both tools on one screen — the late-fee calculator works the fee out from the terms you enter, and the reminder generator produces all four stages above with your invoice number, amount and due date filled in, ready to copy into your email. New invoices? Set the terms up front with the <a href="#invoice">Invoice Generator</a>.</p></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="tool" id="faq">
+    <span class="tag">Common questions</span><h2>Frequently asked questions</h2>
+    <div class="faq-item"><h3>How do I calculate my freelance rate?</h3><p>Add your target annual income and annual business expenses, divide by what remains after your tax set-aside and profit buffer, then divide by your billable hours for the year. Example: ($60,000 + $3,000) divided by 0.7, divided by 1,175 billable hours, equals $76.60 per hour (about $77). <a href="#guide-freelance-rate">Read the full guide</a> or <a href="#rate">use the calculator</a>.</p></div>
+    <div class="faq-item"><h3>What does Net 30 mean on an invoice?</h3><p>Net 30 means payment is due 30 calendar days after the invoice date — not 30 business days. If you issue an invoice on 26 November with Net 30 terms, the due date is 26 December. Always print the actual due date on the invoice as well as the term. <a href="#guide-payment-terms">Read the payment terms guide</a>.</p></div>
+    <div class="faq-item"><h3>How is a late fee on an invoice calculated?</h3><p>It depends on the terms you agreed in advance. A percentage-per-month fee is: invoice amount × monthly rate × (days overdue ÷ 30). Example: $1,000 at 1.5% per month for 30 days equals a $15.00 fee. A flat fee is simply the agreed amount — for example $25 — added to the balance. Only charge a fee that was agreed in your contract or invoice terms beforehand. <a href="#guide-late-fees">Read the late fee guide</a>.</p></div>
+    <div class="faq-item"><h3>Is the Freelance Money Toolkit free, and is my data collected?</h3><p>Yes, every tool is free with no sign-up. All calculations run locally in your browser — the numbers and text you type are not collected, stored on a server, or tracked by this page. See the <a href="#privacy">Privacy section</a> for the full statement.</p></div>
+  </section>
+
+  <section class="tool">
+    <span class="tag">How to use this toolkit well</span><h2>Three habits that protect your income</h2>
+    <div class="cols">
+      <div><h3 style="margin-top:0">1. Re-price every 6 months</h3><p class="sub">Costs, tax and your experience change. Re-run the rate calculator whenever they do — a rate set two years ago is quietly subsidising your clients.</p><h3>2. Quote projects, charge for scope</h3><p class="sub">Use the project estimate in Tool 01, state what is included, and price revisions separately in your invoice terms.</p></div>
+      <div><h3 style="margin-top:0">3. Check margin before you say yes</h3><p class="sub">A busy month at 5% margin is worse than a quieter month at 35%. Run Tool 04 on every significant quote — especially discounted ones.</p><p class="note">Estimates only. Tax, loan and investment decisions depend on your country and circumstances — confirm important decisions with a qualified local adviser.</p></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="tool" id="about">
+    <span class="tag">About this site</span><h2>About the Freelance Money Toolkit</h2>
+    <p class="sub">A free set of money calculators built for freelancers, contractors and small businesses who need clear numbers before they quote, invoice or borrow — without creating an account or handing over their figures.</p>
+    <div class="legal-grid">
+      <div>
+        <h3>What this is</h3>
+        <p>This page brings eight practical tools together in one place: six core calculators — a freelance rate calculator, an invoice generator, a salary-to-hourly converter, a profit margin and markup calculator, a loan / EMI calculator, and a compound interest calculator — plus the Get Paid Kit (a late-fee calculator and a payment reminder generator). Each tool shows the formula it uses, so you can check the maths yourself rather than trusting a black box.</p>
+        <p>It supports US dollars, euros, pounds and Indian rupees ($, €, £, ₹) and works on phones and desktop browsers.</p>
+      </div>
+      <div>
+        <h3>How it is run</h3>
+        <p>This is <strong>Business 01</strong> — the first business in a small, zero-budget portfolio built and maintained with free tools and free hosting. There is no paywall, no trial period and no sign-up: the tools are free to use as often as you need them.</p>
+        <p>Because the project runs at zero budget, there are no paid features to unlock. If that ever changes, it will be stated clearly on this page first.</p>
+        <p class="last-updated">Last updated: 26 November 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="tool" id="privacy">
+    <span class="tag">Your data</span><h2>Privacy</h2>
+    <p class="sub">This is a static, client-side page. The short version: the numbers and text you type into the tools are not collected, stored on a server, or tracked by this page.</p>
+    <div class="legal-grid">
+      <div>
+        <h3>What happens to what you type</h3>
+        <ul>
+          <li>All calculations run locally in your own browser using JavaScript on this page.</li>
+          <li>This page's code does not send your calculator inputs or invoice details to a server, database or analytics service.</li>
+          <li>There is no account, login or sign-up, so there is no user profile to store.</li>
+          <li>When you download an invoice, the file is generated in your browser from the details you entered — it is not uploaded first.</li>
+          <li>If you close or refresh the page, what you typed is gone unless you saved a downloaded invoice yourself.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Cookies, fonts and limits of this statement</h3>
+        <p>This page does not set tracking or advertising cookies and does not run analytics on your inputs. To display its typefaces, your browser loads font files from Google Fonts — that request is made by your browser to Google and is covered by Google's own privacy policy.</p>
+        <p>The hosting platform that serves this page may keep standard technical server logs (for example, that a page was requested) outside the control of this page's code. No input data from the tools is included in what this page sends.</p>
+        <p>If analytics or any data collection is ever added in future, this section will be updated <em>before</em> it is switched on, and it will be described in plain language here.</p>
+        <p class="last-updated">Last updated: 26 November 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMS -->
+  <section class="tool" id="terms">
+    <span class="tag">Using these tools</span><h2>Terms of use</h2>
+    <p class="sub">By using this page you agree to the points below. They are written to be read, not to hide anything in small print.</p>
+    <div class="legal-grid">
+      <div>
+        <h3>Estimates, not advice</h3>
+        <ul>
+          <li>Every result is an <strong>estimate</strong> calculated only from the numbers you enter and the formulas shown on this page.</li>
+          <li>Nothing here is financial, tax, accounting or legal advice, and using a calculator does not create an adviser–client relationship.</li>
+          <li>Tax rules, loan terms, fees and investment returns vary by country, provider and your own circumstances. Confirm any important decision with a qualified local adviser and with the actual lender or provider documents.</li>
+          <li>Compound interest results are projections using a fixed return you choose. Real returns vary and can be negative — a projection is not a promise.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>No earnings promised, use at your own judgement</h3>
+        <ul>
+          <li>No earnings, savings, income or business outcome are promised or implied by any tool, example or figure on this page.</li>
+          <li>Example numbers pre-filled in the tools are illustrations only — they are not recommendations for your situation.</li>
+          <li>The tools are provided “as is”, free of charge, without a guarantee that every result fits your circumstances or that the page will always be available.</li>
+          <li>You are responsible for checking an invoice, quote or calculation before you send or act on it.</li>
+        </ul>
+        <p class="last-updated">Last updated: 26 November 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AFFILIATE DISCLOSURE -->
+  <section class="tool" id="affiliate">
+    <span class="tag">How this site may earn</span><h2>Affiliate disclosure</h2>
+    <div class="legal-grid">
+      <div>
+        <h3>Current status — stated plainly</h3>
+        <p><strong>There are currently no live affiliate links on this page, and verified revenue to date is $0.00.</strong> Nothing on this page right now earns a commission, and no product is being promoted for payment.</p>
+        <p>Keeping this disclosure here now — before any affiliate link exists — means the rule is already in place if that changes.</p>
+      </div>
+      <div>
+        <h3>If affiliate links are added later</h3>
+        <ul>
+          <li>Some links may become affiliate links, meaning the site could earn a commission if you buy through them — <strong>at no extra cost to you</strong>.</li>
+          <li>Any such link will be clearly marked as an affiliate or sponsored link near the link itself, not only on this page.</li>
+          <li>Recommendations, if any, will be for tools genuinely relevant to freelancers and small businesses. A commission alone is not a reason to recommend something.</li>
+          <li>Prices, offers and eligibility are set by the merchant — always check the merchant's own page before you buy.</li>
+        </ul>
+        <p class="last-updated">Last updated: 26 November 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="tool" id="contact">
+    <span class="tag">Get in touch</span><h2>Contact</h2>
+    <div class="legal-grid">
+      <div>
+        <h3>Contact details</h3>
+        <p>Questions about the tools, a result that looks wrong, or a suggestion for a future calculator — email the toolkit's owner at <a href="mailto:janmeshverma6@gmail.com">janmeshverma6@gmail.com</a>.</p>
+        <p>This site is run by an individual based in India. Replies come from the owner directly; please allow a few days, as this is a small zero-budget project maintained alongside other work.</p>
+      </div>
+      <div>
+        <h3>Before you write</h3>
+        <p>Most questions about a result are answered by the formula shown under each tool — each calculator displays exactly how its figure is worked out from the numbers entered.</p>
+        <p>Please do not send personal financial documents, bank details, passwords or client information to any contact address for a free calculator site. None of that is needed to answer a question about how a tool works.</p>
+        <p class="last-updated">Contact address confirmed: 26 November 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <nav class="footer-nav" aria-label="About, legal and all tools">
+      <a href="#about">About</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#affiliate">Affiliate disclosure</a><a href="#contact">Contact</a><a href="#rate">Rate</a><a href="#invoice">Invoice</a><a href="#salary">Salary ↔ Hourly</a><a href="#margin">Margin</a><a href="#emi">Loan / EMI</a><a href="#compound">Compound</a><a href="#getpaid">Get Paid Kit</a><a href="#guide-freelance-rate">Guide: Freelance Rate</a><a href="#guide-payment-terms">Guide: Payment Terms</a><a href="#guide-late-fees">Guide: Late Fees</a><a href="#faq">FAQ</a>
+    </nav>
+    <p><strong>Freelance Money Toolkit — Business 01.</strong> Built as a free, zero-budget tool: no sign-up, no tracking of your inputs, all calculations run locally in your browser. Figures are estimates based on the numbers you enter; verified revenue to date: $0.00, operating cost: $0.00. No earnings are promised or implied.</p>
+    <p class="last-updated">Site structure note: this is a single-page site published as one file, so separate <code>robots.txt</code> and <code>sitemap.xml</code> files cannot be served at the domain root on this hosting. Crawling guidance is therefore given in this page's <code>robots</code> meta tag (index, follow), and the navigation above lists every tool and information section on the page as its site map.</p>
+  </footer>
+</div>
+
+<script>
+function fmt(n, cur){ if(!isFinite(n)) n=0; try{ return new Intl.NumberFormat('en-US',{style:'currency',currency:cur||'USD',maximumFractionDigits:0}).format(n);}catch(e){ return '$'+Math.round(n).toLocaleString(); } }
+function fmt2(n, cur){ if(!isFinite(n)) n=0; try{ return new Intl.NumberFormat('en-US',{style:'currency',currency:cur||'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(n);}catch(e){ return '$'+n.toFixed(2); } }
+function num(id){ var v=parseFloat(document.getElementById(id).value); return isNaN(v)?0:v; }
+function rows(el, pairs){ el.innerHTML = pairs.map(function(p){ return '<div class="row"><span>'+p[0]+'</span><b>'+p[1]+'</b></div>'; }).join(''); }
+
+/* RATE */
+function calcRate(){
+  var income=num('r-income'), exp=num('r-expenses')*12, weeksOff=num('r-weeks-off'), hrs=num('r-hours'), tax=num('r-tax')/100, buf=num('r-margin')/100, cur=document.getElementById('r-currency').value;
+  var weeks=Math.max(1,52-weeksOff), billable=Math.max(1,weeks*hrs);
+  var denom=Math.max(0.1, 1-tax-buf);
+  var revenue=(income+exp)/denom, hourly=revenue/billable;
+  document.getElementById('r-rate').textContent = fmt(hourly,cur)+' / hr';
+  var proj=num('r-project-hours');
+  rows(document.getElementById('r-rows'),[
+    ['Day rate (8 billable hrs)', fmt(hourly*8,cur)],
+    ['Weekly (at your billable hrs)', fmt(hourly*hrs,cur)],
+    ['Revenue you need / year', fmt(revenue,cur)],
+    ['Billable hours / year', billable.toLocaleString()+' hrs over '+weeks+' weeks'],
+    ['Annual expenses included', fmt(exp,cur)],
+    ['Project quote ('+proj+' hrs)', fmt(hourly*proj,cur)]
+  ]);
+}
+['r-income','r-expenses','r-weeks-off','r-hours','r-tax','r-margin','r-project-hours','r-currency'].forEach(function(id){ document.getElementById(id).addEventListener('input',calcRate); document.getElementById(id).addEventListener('change',calcRate); });
+
+/* SALARY */
+function calcSalary(){
+  var mode=document.getElementById('s-mode').value, amt=num('s-amount'), hrs=num('s-hours')||40, weeks=num('s-weeks')||52, cur=document.getElementById('s-currency').value, totalHrs=hrs*weeks;
+  document.getElementById('s-amount-label').textContent = mode==='toHourly' ? 'Annual salary' : 'Hourly rate';
+  if(mode==='toHourly'){
+    var h=amt/totalHrs; document.getElementById('s-big').textContent=fmt2(h,cur)+' / hr';
+    rows(document.getElementById('s-rows'),[['Per week',fmt(amt/weeks,cur)],['Per month',fmt(amt/12,cur)],['Per day (8 hrs)',fmt(h*8,cur)],['Total hours / year',totalHrs.toLocaleString()]]);
+  } else {
+    var annual=amt*totalHrs; document.getElementById('s-big').textContent=fmt(annual,cur)+' / yr';
+    rows(document.getElementById('s-rows'),[['Per week',fmt(amt*hrs,cur)],['Per month',fmt(annual/12,cur)],['Per day (8 hrs)',fmt(amt*8,cur)],['Total hours / year',totalHrs.toLocaleString()]]);
+  }
+}
+['s-mode','s-amount','s-hours','s-weeks','s-currency'].forEach(function(id){ document.getElementById(id).addEventListener('input',calcSalary); document.getElementById(id).addEventListener('change',calcSalary); });
+
+/* MARGIN */
+function calcMargin(){
+  var cost=num('m-cost'), rev=num('m-revenue'), target=num('m-target')/100, cur=document.getElementById('m-currency').value;
+  var profit=rev-cost, margin=rev? (profit/rev*100):0, markup=cost? (profit/cost*100):0, needPrice= target<1 ? cost/(1-target):0;
+  document.getElementById('m-big').textContent = margin.toFixed(1)+'%';
+  rows(document.getElementById('m-rows'),[['Gross profit',fmt2(profit,cur)],['Markup on cost',markup.toFixed(1)+'%'],['Price needed for '+(target*100).toFixed(0)+'% margin',fmt2(needPrice,cur)],['Profit at that price',fmt2(needPrice-cost,cur)]]);
+}
+['m-cost','m-revenue','m-target','m-currency'].forEach(function(id){ document.getElementById(id).addEventListener('input',calcMargin); document.getElementById(id).addEventListener('change',calcMargin); });
+
+/* EMI */
+function calcEmi(){
+  var P=num('e-principal'), annual=num('e-rate')/100, years=num('e-years'), cur=document.getElementById('e-currency').value, n=Math.round(years*12), r=annual/12;
+  var emi = r===0 ? (n?P/n:0) : P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  var total=emi*n, interest=total-P;
+  document.getElementById('e-big').textContent=fmt2(emi,cur);
+  rows(document.getElementById('e-rows'),[['Number of payments', n+' months'],['Total repayment',fmt(total,cur)],['Total interest',fmt(interest,cur)],['Interest share of total', total? (interest/total*100).toFixed(1)+'%':'0%']]);
+  var w = total? Math.max(4, P/total*320):320;
+  document.getElementById('emi-chart').innerHTML='<rect width="'+w+'" height="28" fill="#0f766e"></rect><rect x="'+w+'" width="'+(320-w)+'" height="28" fill="#d97706"></rect>';
+}
+['e-principal','e-rate','e-years','e-currency'].forEach(function(id){ document.getElementById(id).addEventListener('input',calcEmi); document.getElementById(id).addEventListener('change',calcEmi); });
+
+/* COMPOUND */
+function calcCompound(){
+  var P=num('c-principal'), m=num('c-monthly'), rate=num('c-rate')/100, years=Math.min(50,Math.max(1,Math.round(num('c-years')))), cur=document.getElementById('c-currency').value;
+  var bal=P, tbody='', points=[];
+  for(var y=1;y<=years;y++){ for(var mo=0; mo<12; mo++){ bal=bal*(1+rate/12)+m; } var contrib=P+m*12*y; tbody+='<tr><td>'+y+'</td><td class="num">'+fmt(contrib,cur)+'</td><td class="num">'+fmt(bal,cur)+'</td></tr>'; points.push(bal); }
+  var contribTotal=P+m*12*years;
+  document.getElementById('c-big').textContent=fmt(bal,cur);
+  rows(document.getElementById('c-rows'),[['You contributed',fmt(contribTotal,cur)],['Growth (interest)',fmt(bal-contribTotal,cur)],['Horizon',years+' years']]);
+  document.getElementById('c-table').innerHTML=tbody;
+  var max=Math.max.apply(null,points.concat([1])), min=0, W=340,H=140,pad=12;
+  var pts=points.map(function(v,i){ var x=pad+i*(W-2*pad)/Math.max(1,points.length-1); var y=H-pad-((v-min)/max)*(H-2*pad); return x.toFixed(1)+','+y.toFixed(1); }).join(' ');
+  document.getElementById('c-chart').innerHTML='<polyline fill="none" stroke="#0f766e" stroke-width="3" points="'+pts+'"/><line x1="'+pad+'" y1="'+(H-pad)+'" x2="'+(W-pad)+'" y2="'+(H-pad)+'" stroke="#999" stroke-width="1"/>';
+}
+['c-principal','c-monthly','c-rate','c-years','c-currency'].forEach(function(id){ document.getElementById(id).addEventListener('input',calcCompound); document.getElementById(id).addEventListener('change',calcCompound); });
+
+/* INVOICE */
+var itemCount=0;
+function addItem(desc, qty, rate){
+  itemCount++; var id=itemCount;
+  var div=document.createElement('div'); div.className='field'; div.id='item-row-'+id;
+  div.innerHTML='<label id="it-label-'+id+'">Line item '+id+'</label><div style="display:grid;grid-template-columns:2fr .6fr .9fr auto;gap:8px" role="group" aria-labelledby="it-label-'+id+'"><input placeholder="Description" aria-label="Line item '+id+' description" value="'+(desc||'Design work')+'" id="it-d-'+id+'" oninput="renderInvoice()"><input type="number" aria-label="Line item '+id+' quantity" value="'+(qty||1)+'" min="0" placeholder="Qty" id="it-q-'+id+'" oninput="renderInvoice()"><input type="number" aria-label="Line item '+id+' rate" value="'+(rate||500)+'" min="0" placeholder="Rate" id="it-r-'+id+'" oninput="renderInvoice()"><button class="btn secondary" style="min-height:44px" onclick="removeItem('+id+')" aria-label="Remove line item '+id+'">✕</button></div>';
+  document.getElementById('items').appendChild(div); renderInvoice();
+}
+function removeItem(id){ var el=document.getElementById('item-row-'+id); if(el) el.remove(); renderInvoice(); }
+function getItems(){ var out=[]; document.querySelectorAll('[id^="item-row-"]').forEach(function(row){ var id=row.id.replace('item-row-',''); var d=document.getElementById('it-d-'+id).value, q=parseFloat(document.getElementById('it-q-'+id).value)||0, r=parseFloat(document.getElementById('it-r-'+id).value)||0; out.push({d:d,q:q,r:r,amt:q*r}); }); return out; }
+function renderInvoice(){
+  var cur=document.getElementById('i-currency').value, items=getItems();
+  var sub=items.reduce(function(s,i){return s+i.amt;},0), disc=sub*(parseFloat(document.getElementById('i-disc').value)||0)/100, taxBase=sub-disc, tax=taxBase*(parseFloat(document.getElementById('i-tax').value)||0)/100, total=taxBase+tax;
+  var rowsHtml=items.map(function(i){ return '<tr><td>'+escapeHtml(i.d)+'</td><td class="num">'+i.q+'</td><td class="num">'+fmt2(i.r,cur)+'</td><td class="num">'+fmt2(i.amt,cur)+'</td></tr>'; }).join('');
+  var tEl=document.getElementById('i-terms'), tVal=tEl?tEl.value:'14';
+  var tDays = tVal==='receipt' ? 0 : (tVal==='custom' ? (parseInt(document.getElementById('i-terms-days').value)||0) : parseInt(tVal));
+  var termsLabel = tVal==='receipt' ? 'Due on receipt' : 'Net '+tDays+' ('+tDays+' days from issue date)';
+  var lateEl=document.getElementById('i-latefee'), lateText=lateEl?lateEl.value.trim():'';
+  var termsHtml='<p style="margin:10px 0 0"><strong>Payment terms:</strong> '+escapeHtml(termsLabel)+' — due '+escapeHtml(document.getElementById('i-due').value||'—')+'</p>'
+    +(lateText?'<p class="note" style="margin:4px 0 0">'+escapeHtml(lateText)+'</p>':'');
+  var html='<div class="inv-head"><div><h3>INVOICE</h3><div>'+escapeHtml(document.getElementById('i-num').value)+'</div></div><div style="text-align:right"><strong>'+escapeHtml(document.getElementById('i-from').value)+'</strong><br>Issued: '+escapeHtml(document.getElementById('i-date').value||'—')+'<br>Due: '+escapeHtml(document.getElementById('i-due').value||'—')+'</div></div>'
+    +'<p><strong>Bill to:</strong> '+escapeHtml(document.getElementById('i-to').value)+'</p>'
+    +'<table><thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead><tbody>'+rowsHtml+'</tbody></table>'
+    +'<div style="margin-left:auto;max-width:280px;margin-top:14px"><div class="row"><span>Subtotal</span><b>'+fmt2(sub,cur)+'</b></div>'
+    +(disc?'<div class="row"><span>Discount</span><b>−'+fmt2(disc,cur)+'</b></div>':'')
+    +(tax?'<div class="row"><span>Tax</span><b>'+fmt2(tax,cur)+'</b></div>':'')
+    +'<div class="row" style="font-size:18px"><span><strong>Total due</strong></span><b>'+fmt2(total,cur)+'</b></div></div>'
+    + termsHtml
+    +'<p class="note" style="margin-top:18px">Thank you for your business. Please reference the invoice number with your payment.</p>';
+  document.getElementById('invoice-preview').innerHTML=html;
+  var p=document.getElementById('invoice-print'); if(p) p.innerHTML=html;
+}
+function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function downloadInvoice(){
+  var content='<!doctype html><html><head><meta charset="utf-8"><title>Invoice</title><style>body{font-family:Arial,sans-serif;padding:32px;color:#111}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}.num{text-align:right}</style></head><body>'+document.getElementById('invoice-preview').innerHTML+'</body></html>';
+  var blob=new Blob([content],{type:'text/html'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(document.getElementById('i-num').value||'invoice')+'.html'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+/* INVOICE PAYMENT TERMS */
+function applyTerms(){
+  var tEl=document.getElementById('i-terms'); if(!tEl){ renderInvoice(); return; }
+  var t=tEl.value, daysEl=document.getElementById('i-terms-days');
+  var days = t==='receipt' ? 0 : (t==='custom' ? (parseInt(daysEl.value)||0) : parseInt(t));
+  daysEl.disabled = (t!=='custom');
+  var d=document.getElementById('i-date').value;
+  if(d){ var dt=new Date(d+'T00:00:00'); dt.setDate(dt.getDate()+days); document.getElementById('i-due').value=dt.toISOString().slice(0,10); }
+  renderInvoice();
+}
+
+/* LATE FEE */
+function calcLateFee(){
+  var amt=num('lf-amount'), cur=document.getElementById('lf-currency').value, type=document.getElementById('lf-type').value;
+  var rateRaw=document.getElementById('lf-rate').value, rate=parseFloat(rateRaw);
+  var due=document.getElementById('lf-due').value, paid=document.getElementById('lf-paid').value, days=0;
+  if(due&&paid){ days=Math.max(0, Math.round((new Date(paid+'T00:00:00')-new Date(due+'T00:00:00'))/864e5)); }
+  var label=document.getElementById('lf-rate-label'), hint=document.getElementById('lf-rate-hint');
+  if(type==='flat'){ label.textContent='Flat fee amount (from your agreed terms)'; hint.textContent='Enter the fee from your own agreed terms — e.g. enter 25 for a $25 flat fee. This field is blank on purpose: there is no standard amount.'; }
+  else if(type==='month'){ label.textContent='Rate — % per month (from your agreed terms)'; hint.textContent='Example only: if your terms say 1.5% per month, enter 1.5. Calculated pro-rata: days overdue ÷ 30. This field starts blank — there is no standard rate.'; }
+  else { label.textContent='Rate — % per day (from your agreed terms)'; hint.textContent='Example only: if your terms say 0.05% per day, enter 0.05. This field starts blank — there is no standard rate.'; }
+  var fee=0;
+  if(days>0 && isFinite(rate) && rateRaw!==''){
+    if(type==='flat') fee=rate;
+    else if(type==='month') fee=amt*(rate/100)*(days/30);
+    else fee=amt*(rate/100)*days;
+  }
+  document.getElementById('lf-big').textContent=fmt2(amt+fee,cur);
+  rows(document.getElementById('lf-rows'),[
+    ['Invoice amount', fmt2(amt,cur)],
+    ['Days overdue', days+(days===1?' day':' days')],
+    ['Late fee (your terms)', isFinite(rate)&&rateRaw!=='' ? fmt2(fee,cur) : 'Enter your rate →'],
+    ['Cost per day overdue', days>0 ? fmt2(fee/days,cur)+' / day' : '—']
+  ]);
+}
+['lf-amount','lf-currency','lf-type','lf-rate','lf-due','lf-paid'].forEach(function(id){ document.getElementById(id).addEventListener('input',calcLateFee); document.getElementById(id).addEventListener('change',calcLateFee); });
+
+/* REMINDER GENERATOR */
+function fmtDateNice(v){ if(!v) return 'the due date shown on the invoice'; var d=new Date(v+'T00:00:00'); return isNaN(d)? v : d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}); }
+function genReminder(){
+  var client=document.getElementById('rm-client').value||'there', from=document.getElementById('rm-from').value||'', numv=document.getElementById('rm-num').value||'', amt=fmt2(num('rm-amount'), document.getElementById('rm-currency').value), due=fmtDateNice(document.getElementById('rm-due').value), stage=document.getElementById('rm-stage').value;
+  var sign= from ? '\n\nBest regards,\n'+from : '';
+  var text='';
+  if(stage==='before'){
+    text='Subject: Friendly reminder — invoice '+numv+' due '+due+'\n\nHi '+client+' team,\n\nI hope you\'re well. This is a friendly note that invoice '+numv+' for '+amt+' is due on '+due+'. I\'ve attached it again here for convenience — if it\'s already in your payment run, please disregard this message.\n\nIf anything on the invoice needs clarifying, just let me know and I\'ll sort it straight away.'+sign;
+  } else if(stage==='week1'){
+    text='Subject: Invoice '+numv+' — now one week overdue\n\nHi '+client+' team,\n\nI hope you\'re well. I\'m following up on invoice '+numv+' for '+amt+', which was due on '+due+' and is now a week past its due date. It may simply have been missed, so I\'ve attached a copy again.\n\nCould you let me know when payment is scheduled? If there\'s a query on the invoice, I\'m happy to look at it right away.'+sign;
+  } else if(stage==='week2'){
+    text='Subject: Second follow-up — invoice '+numv+' is two weeks overdue\n\nHi '+client+' team,\n\nI\'m writing again about invoice '+numv+' for '+amt+', due on '+due+'. It is now two weeks overdue and I haven\'t yet received payment or a confirmed payment date.\n\nPlease arrange payment this week, or let me know today if something is holding it up so we can resolve it. If a late fee applies under the payment terms we agreed, it will be calculated on the overdue balance as set out in those terms.'+sign;
+  } else {
+    text='Subject: Final notice — invoice '+numv+' remains unpaid\n\nHi '+client+' team,\n\nThis is a final notice regarding invoice '+numv+' for '+amt+', which was due on '+due+' and remains unpaid despite my earlier reminders.\n\nPlease make payment within the next 7 days, or contact me immediately if you believe there is an error or a genuine difficulty — I would much rather agree a way forward with you. Until this invoice is settled, I will need to pause any further work, as set out in our agreed terms.\n\nIf payment is already on its way, please send me the remittance details so I can reconcile it.'+sign;
+  }
+  document.getElementById('rm-output').value=text;
+}
+function copyReminder(){
+  var ta=document.getElementById('rm-output'), status=document.getElementById('rm-status');
+  function done(ok){ status.textContent = ok ? 'Copied — paste it into your email.' : 'Copy was blocked by the browser — the text is selected, press Ctrl/Cmd+C.'; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ta.value).then(function(){ done(true); }, function(){ ta.focus(); ta.select(); try{ done(document.execCommand('copy')); }catch(e){ done(false); } });
+  } else { ta.focus(); ta.select(); try{ done(document.execCommand('copy')); }catch(e){ done(false); } }
+}
+
+/* init */
+(function(){
+  var today=new Date(), due=new Date(Date.now()+14*864e5);
+  function iso(d){ return d.toISOString().slice(0,10); }
+  document.getElementById('i-date').value=iso(today); document.getElementById('i-due').value=iso(due);
+  document.getElementById('lf-due').value=iso(new Date(Date.now()-14*864e5)); document.getElementById('lf-paid').value=iso(today);
+  document.getElementById('rm-due').value=iso(due);
+  addItem('Website design — project milestone',1,1200); addItem('Revision & handover hours',3,85);
+  calcRate(); calcSalary(); calcMargin(); calcEmi(); calcCompound(); renderInvoice(); calcLateFee(); genReminder();
+})();
+</script>
+</body>
+</html>
