@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Freelance Money Toolkit — Freelance Rate, Invoice, Late Fee &amp; Salary Calculators</title>
 <meta name="description" content="Free freelance rate, invoice, late fee, salary-to-hourly, margin, EMI and compound interest calculators. No sign-up — everything runs in your browser.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0b5d4f">
+<link rel="canonical" href="https://activemuse5.github.io/freelance-money-toolkit/">
+<meta name="theme-color" content="#059669">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Freelance Money Toolkit — Freelance Rate, Invoice, Late Fee & Salary Calculators">
 <meta property="og:description" content="Eight free money tools for freelancers and small businesses — six core calculators plus the Get Paid Kit. All calculations run locally in your browser — no sign-up, no input data collected.">
@@ -17,80 +18,109 @@
 <meta name="twitter:description" content="Freelance rate, invoice, salary-to-hourly, margin, EMI and compound interest calculators. Free, client-side, no sign-up.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Freelance Money Toolkit","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free client-side calculators for freelancers and small businesses: freelance rate, invoice generator, salary to hourly, profit margin, loan EMI, compound interest, late fee calculator and payment reminder generator."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate my freelance rate?","acceptedAnswer":{"@type":"Answer","text":"Add your target annual income and annual business expenses, divide by what remains after your tax set-aside and profit buffer, then divide by your billable hours for the year. Example: ($60,000 + $3,000) divided by 0.7, divided by 1,175 billable hours, equals $76.60 per hour (about $77)."}},{"@type":"Question","name":"What does Net 30 mean on an invoice?","acceptedAnswer":{"@type":"Answer","text":"Net 30 means payment is due 30 calendar days after the invoice date — not 30 business days. If you issue an invoice on 26 November with Net 30 terms, the due date is 26 December. Always print the actual due date on the invoice as well as the term."}},{"@type":"Question","name":"How is a late fee on an invoice calculated?","acceptedAnswer":{"@type":"Answer","text":"It depends on the terms you agreed in advance. A percentage-per-month fee is: invoice amount × monthly rate × (days overdue ÷ 30). Example: $1,000 at 1.5% per month for 30 days equals a $15.00 fee. A flat fee is simply the agreed amount — for example $25 — added to the balance. Only charge a fee that was agreed in your contract or invoice terms beforehand."}},{"@type":"Question","name":"Is the Freelance Money Toolkit free, and is my data collected?","acceptedAnswer":{"@type":"Answer","text":"Yes, every tool is free with no sign-up. All calculations run locally in your browser — the numbers and text you type are not collected, stored on a server, or tracked by this page."}}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f2e9; --surface:#fffdf8; --surface2:#efe8d8; --ink:#17251f; --muted:#5b6b62; --line:#ddd3bd;
-  --teal:#0b5d4f; --teal2:#0f766e; --amber:#9a4a00; --amber-bg:#fef3c7; --green:#15803d; --red:#b91c1c;
-  --radius:18px; --shadow:0 10px 30px rgba(23,37,31,.08);
+  color-scheme:light;
+  --bg:#f8fafc; --surface:#ffffff; --surface2:#f1f5f9; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --line-strong:#cbd5e1;
+  --accent:#059669; --accent2:#10b981; --accent-dark:#047857; --accent-tint:#ecfdf5; --accent-line:#a7f3d0;
+  --amber:#b45309; --red:#b91c1c;
+  --radius:16px; --shadow:0 4px 24px rgba(15,23,42,.05),0 1px 3px rgba(15,23,42,.04); --shadow-lg:0 12px 32px rgba(5,150,105,.10),0 2px 6px rgba(15,23,42,.05);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
 }
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#0f1713; --surface:#18231e; --surface2:#1f2f27; --ink:#edf2ee; --muted:#a7b8ad; --line:#2e4438; --teal:#2dd4bf; --teal2:#2dd4bf; --amber:#fbbf24; --amber-bg:#2a2110; --shadow:0 10px 30px rgba(0,0,0,.35); }
-}
-*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
-a{color:var(--teal)} button,input,select,textarea{font:inherit} button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
-.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+*{box-sizing:border-box} html{scroll-behavior:smooth} @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-dark)} button,input,select,textarea{font:inherit} button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+::selection{background:var(--accent-line)}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .topbar-inner{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
-.brand{font-weight:800;letter-spacing:-.02em;font-size:15px;display:flex;gap:8px;align-items:center}.brand b{background:var(--teal);color:#fff;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:JetBrains Mono,monospace}
-.nav{display:flex;gap:6px;flex-wrap:wrap;padding:2px}.nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:13px;font-weight:600;padding:10px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)} @media(max-width:760px){.topbar-inner{flex-wrap:wrap}.nav{width:100%}}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:15px;display:flex;gap:9px;align-items:center;color:var(--ink)}
+.brand .logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent2),var(--accent));display:grid;place-items:center;flex:none;box-shadow:0 4px 10px rgba(5,150,105,.30)}
+.brand .logo svg{width:19px;height:19px;display:block}
+.nav{display:flex;gap:4px;flex-wrap:wrap;padding:2px}.nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:13px;font-weight:600;padding:9px 11px;border-radius:999px;display:inline-flex;align-items:center;min-height:44px}
+.nav a:hover{background:var(--accent-tint);color:var(--accent-dark)}
+@media(max-width:760px){.topbar-inner{flex-wrap:wrap}.nav{width:100%}}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px 56px}
-.hero{padding:34px 0 18px;display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:end}
-@media(max-width:760px){.hero{grid-template-columns:1fr}}
-h1{font-family:Fraunces,Georgia,serif;font-size:clamp(38px,6vw,64px);line-height:.95;letter-spacing:-.03em;margin:8px 0 12px} h1 em{color:var(--teal);font-style:normal}
-.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--amber)}
+.hero{margin-top:20px;padding:36px 32px 30px;display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center;background-color:#ffffff;background-image:radial-gradient(rgba(16,185,129,.16) 1.2px,transparent 1.2px),linear-gradient(160deg,#ffffff 55%,var(--accent-tint));background-size:22px 22px,100% 100%;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:26px 20px 22px}}
+h1{font-size:clamp(36px,5.6vw,56px);font-weight:800;line-height:1.02;letter-spacing:-.03em;margin:14px 0 12px} h1 em{color:var(--accent);font-style:normal}
+.kicker{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--accent-dark);background:var(--accent-tint);border:1px solid var(--accent-line);padding:7px 12px;border-radius:999px}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent2);flex:none}
 .lede{font-size:18px;color:var(--muted);max-width:620px;margin:0}
-.hero-card{background:var(--ink);color:#fff;border-radius:20px;padding:20px} @media(prefers-color-scheme:dark){.hero-card{background:#e8f0e9;color:#122019}}
-.hero-card strong{font-size:28px;display:block;line-height:1}.hero-card p{opacity:.85;margin:8px 0 0;font-size:14px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.pill{font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--surface);padding:8px 11px;border-radius:999px}
+.hero-card{background:linear-gradient(140deg,var(--accent) 0%,var(--accent-dark) 100%);color:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-lg)}
+.hero-card strong{font-size:27px;display:block;line-height:1.12;letter-spacing:-.01em}.hero-card p{opacity:.92;margin:8px 0 0;font-size:14px}
+.hero-card a{text-underline-offset:3px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.pill{font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:999px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 28px}@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.grid{grid-template-columns:1fr}}
-.tool-link{text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:block}.tool-link:hover{border-color:var(--teal)} .tool-link span{font-size:22px}.tool-link h3{margin:8px 0 4px;font-size:16px}.tool-link p{margin:0;color:var(--muted);font-size:14px}
-section.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin:0 0 22px;scroll-margin-top:76px}
-section.tool h2{font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1.05;margin:4px 0 6px;letter-spacing:-.02em}
+.tool-link{position:relative;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px 18px;display:block;box-shadow:var(--shadow);overflow:hidden}
+.tool-link::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.tool-link:hover{border-color:var(--accent-line)}
+.tool-link .icon{width:42px;height:42px;border-radius:12px;background:var(--accent-tint);color:var(--accent);display:grid;place-items:center}
+.tool-link .icon svg{width:22px;height:22px;display:block}
+.tool-link h3{margin:12px 0 4px;font-size:16px;letter-spacing:-.01em}.tool-link p{margin:0;color:var(--muted);font-size:14px}
+section.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;margin:0 0 22px;scroll-margin-top:84px}
+@media(max-width:520px){section.tool{padding:20px 16px}}
+section.tool h2{font-size:clamp(24px,3.4vw,30px);font-weight:800;line-height:1.08;margin:10px 0 6px;letter-spacing:-.02em}
 .sub{color:var(--muted);margin:0 0 18px;max-width:720px}
-.tag{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,transparent);padding:6px 8px;border-radius:999px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
-label{font-size:13px;font-weight:700;display:block;margin:0 0 6px} .field{margin-bottom:14px}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--accent-dark);background:var(--accent-tint);border:1px solid var(--accent-line);padding:6px 10px;border-radius:999px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:820px){.cols2{grid-template-columns:1fr}}
+label{font-size:13px;font-weight:600;display:block;margin:0 0 6px} .field{margin-bottom:14px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(16,185,129,.28)}
+input:disabled{background:var(--surface2);color:var(--muted)}
 .hint{font-size:12px;color:var(--muted);margin-top:5px}
-.result{background:var(--surface2);border-radius:14px;padding:18px;border:1px solid var(--line)}
-.big{font-family:JetBrains Mono,monospace;font-size:clamp(28px,4vw,38px);font-weight:700;line-height:1;color:var(--teal);letter-spacing:-.03em}
-.rows{margin-top:14px;display:grid;gap:8px}.row{display:flex;justify-content:space-between;gap:12px;border-top:1px dashed var(--line);padding-top:8px;font-size:14px}.row b{font-family:JetBrains Mono,monospace}
-.formula{font-size:13px;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:12px;border-radius:12px;margin-top:14px}
-.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;background:var(--teal);color:#fff;min-height:48px}.btn.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)} .btn.amber{background:var(--amber);color:#111}
+.result{background:linear-gradient(165deg,var(--accent-tint) 0%,#f0fdf4 100%);border-radius:var(--radius);padding:20px;border:1px solid var(--accent-line)}
+.result>div:first-child{color:var(--accent-dark)}
+.big{font-size:clamp(34px,4.6vw,46px);font-weight:800;line-height:1.05;color:var(--accent);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:4px}
+.rows{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.result .row{flex-direction:column;justify-content:flex-start;gap:1px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.result .row span{color:var(--muted);font-size:12.5px}
+.result .row b{font-family:var(--mono);font-size:14.5px;color:var(--ink)}
+.formula{font-size:13px;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:12px 14px;border-radius:12px;margin-top:14px}
+.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;background:var(--accent);color:#fff;min-height:48px;box-shadow:0 4px 12px rgba(5,150,105,.22)}.btn:hover{background:var(--accent-dark)}
+.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line-strong);box-shadow:none}.btn.secondary:hover{border-color:var(--accent);color:var(--accent-dark)}
+.btn.amber{background:var(--amber);color:#fff;box-shadow:none}
 .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-table{width:100%;border-collapse:collapse;font-size:14px} th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--line)} td{padding:8px 6px;border-bottom:1px solid var(--line)} td.num,th.num{text-align:right;font-family:JetBrains Mono,monospace}
-.invoice{border:1.5px solid var(--ink);border-radius:8px;padding:20px;background:#fff;color:#111} @media(prefers-color-scheme:dark){.invoice{background:#fff;color:#111}}
+table{width:100%;border-collapse:collapse;font-size:14px} th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--line-strong)} td{padding:8px 6px;border-bottom:1px solid var(--line)} td.num,th.num{text-align:right;font-family:var(--mono)}
+tbody tr:nth-child(even) td{background:#f8fafc}
+.invoice tbody tr td{background:transparent}
+.invoice{border:1px solid var(--line-strong);border-radius:12px;padding:20px;background:#fff;color:#111;box-shadow:var(--shadow)}
 .invoice h3{margin:0;font-size:26px;letter-spacing:-.02em}.inv-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:12px}
+.invoice .row{border-top:1px dashed var(--line-strong);padding-top:8px}
+.invoice .row b{font-family:var(--mono)}
 .note{font-size:13px;color:var(--muted)}
-footer{color:var(--muted);font-size:14px;padding:10px 0 30px} .status{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}@media(max-width:700px){.status{grid-template-columns:1fr 1fr}} .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{font-size:20px;display:block}
-a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.nav a{display:inline-flex;align-items:center;min-height:44px}
-.legal-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:820px){.legal-grid{grid-template-columns:1fr}}
+footer{color:var(--muted);font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-top:6px}
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}@media(max-width:700px){.status{grid-template-columns:1fr 1fr}} .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}.stat b{font-size:24px;display:block;color:var(--accent);letter-spacing:-.02em}.stat span{color:var(--muted);font-size:13.5px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.legal-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:820px){.legal-grid{grid-template-columns:1fr}}
 .legal-grid h3{margin:0 0 6px;font-size:17px}.legal-grid p{color:var(--muted);margin:0 0 12px;font-size:15px}
 .legal-grid ul{color:var(--muted);margin:0 0 12px;padding-left:20px;font-size:15px}.legal-grid li{margin-bottom:6px}
-.footer-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.footer-nav a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}.footer-nav a:hover{border-color:var(--teal);color:var(--teal)}
+.footer-nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px 14px;margin:0 0 18px;padding-bottom:18px;border-bottom:1px solid var(--line)}.footer-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}.footer-nav a:hover{color:var(--accent-dark)}
 .last-updated{font-size:13px;color:var(--muted)}
 .start-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 8px}@media(max-width:760px){.start-grid{grid-template-columns:1fr}}
-.start-card{text-decoration:none;color:var(--ink);background:var(--surface);border:2px solid var(--teal);border-radius:16px;padding:18px;display:block}
-.start-card span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--amber)}
-.start-card h3{margin:8px 0 6px;font-size:19px}.start-card p{margin:0 0 10px;color:var(--muted);font-size:14px}.start-card b{color:var(--teal)}
+.start-card{position:relative;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px 18px;display:block;box-shadow:var(--shadow);overflow:hidden}
+.start-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.start-card span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--accent-dark)}
+.start-card h3{margin:8px 0 6px;font-size:19px;letter-spacing:-.01em}.start-card p{margin:0 0 10px;color:var(--muted);font-size:14px}.start-card b{color:var(--accent-dark)}
 .guide-body{max-width:760px}.guide-body p{color:var(--muted);margin:0 0 14px}.guide-body p strong,.guide-body li strong{color:var(--ink)}
 .guide-body h3{margin:22px 0 8px;font-size:19px}.guide-body ul,.guide-body ol{color:var(--muted);margin:0 0 14px;padding-left:22px}.guide-body li{margin-bottom:7px}
-.example{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 16px}
-.example p{margin:0 0 8px;color:var(--ink)}.example p:last-child{margin-bottom:0}.example .mono{font-family:JetBrains Mono,monospace;font-size:14px}
-.guide-cta{background:color-mix(in srgb,var(--teal) 9%,transparent);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:20px}
+.example{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 16px}
+.example p{margin:0 0 8px;color:var(--ink)}.example p:last-child{margin-bottom:0}.example .mono{font-family:var(--mono);font-size:14px}
+.guide-cta{background:var(--accent-tint);border:1px solid var(--accent-line);border-radius:14px;padding:16px 18px;margin-top:20px}
 .guide-cta p{margin:0;color:var(--ink)}
 table.terms-table td:first-child{font-weight:700;white-space:nowrap}
-.faq-item{border-top:1px solid var(--line);padding:14px 0}.faq-item:first-of-type{border-top:0}
-.faq-item h3{margin:0 0 6px;font-size:17px}.faq-item p{margin:0;color:var(--muted);max-width:760px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 10px;box-shadow:var(--shadow)}
+.faq-item h3{margin:0 0 6px;font-size:17px;padding-right:28px;position:relative}
+.faq-item h3::after{content:"";position:absolute;right:2px;top:9px;width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}
+.faq-item p{margin:0;color:var(--muted);max-width:760px}
 textarea{resize:vertical}
 @media print{ .topbar,.hero,.grid,.no-print,section.tool:not(#invoice){display:none!important} body{background:#fff} .wrap{max-width:none} section#invoice{border:0;box-shadow:none} }
 </style>
 </head>
 <body>
-<header class="topbar"><div class="topbar-inner"><div class="brand"><b aria-hidden="true">$</b> Freelance Money Toolkit</div><nav class="nav" aria-label="Tools"><a href="#rate">Rate</a><a href="#invoice">Invoice</a><a href="#salary">Salary ↔ Hourly</a><a href="#margin">Margin</a><a href="#emi">Loan / EMI</a><a href="#compound">Compound</a><a href="#getpaid">Get Paid Kit</a><a href="#guides">Guides</a><a href="#about">About</a></nav></div></header>
+<header class="topbar"><div class="topbar-inner"><div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/><path d="M6 15h4"/></svg></span> Freelance Money Toolkit</div><nav class="nav" aria-label="Tools"><a href="#rate">Rate</a><a href="#invoice">Invoice</a><a href="#salary">Salary ↔ Hourly</a><a href="#margin">Margin</a><a href="#emi">Loan / EMI</a><a href="#compound">Compound</a><a href="#getpaid">Get Paid Kit</a><a href="#guides">Guides</a><a href="#about">About</a></nav></div></header>
 
 <div class="wrap" id="main">
   <div class="hero">
@@ -110,7 +140,7 @@ textarea{resize:vertical}
     <div class="stat"><b>4</b><span>currencies: $, €, £, ₹</span></div>
   </div>
 
-  <h2 style="font-family:Fraunces,Georgia,serif;font-size:26px;margin:22px 0 10px;letter-spacing:-.02em">Start here — pick your situation</h2>
+  <h2 style="font-size:26px;font-weight:800;margin:22px 0 10px;letter-spacing:-.02em">Start here — pick your situation</h2>
   <div class="start-grid">
     <a class="start-card" href="#rate"><span>Step 1 · Pricing</span><h3>Price your work</h3><p>Not sure what to charge? Turn the income you need into a sustainable hourly and day rate that covers tax, expenses and time off.</p><b>Calculate my rate →</b></a>
     <a class="start-card" href="#invoice"><span>Step 2 · Billing</span><h3>Invoice a client</h3><p>Build a clean invoice with line items, clear payment terms and an exact due date — then download it and send it.</p><b>Create an invoice →</b></a>
@@ -118,14 +148,14 @@ textarea{resize:vertical}
   </div>
 
   <div class="grid">
-    <a class="tool-link" href="#rate"><span>◷</span><h3>Freelance Rate Calculator</h3><p>Turn a target income into an hourly &amp; day rate that covers time off, tax and costs.</p></a>
-    <a class="tool-link" href="#invoice"><span>▭</span><h3>Invoice Generator</h3><p>Build a tidy invoice with line items, tax and totals — then download it to send.</p></a>
-    <a class="tool-link" href="#salary"><span>⇄</span><h3>Salary ↔ Hourly</h3><p>Compare a job offer with freelance work on a like-for-like hourly basis.</p></a>
-    <a class="tool-link" href="#margin"><span>%</span><h3>Profit Margin Calculator</h3><p>Margin, markup and the selling price you need for a target margin.</p></a>
-    <a class="tool-link" href="#emi"><span>⌂</span><h3>Loan / EMI Calculator</h3><p>Monthly payment, total interest and total cost for any loan.</p></a>
-    <a class="tool-link" href="#compound"><span>↗</span><h3>Compound Interest</h3><p>See how regular contributions grow, year by year.</p></a>
-    <a class="tool-link" href="#getpaid"><span>✉</span><h3>Get Paid Kit — New</h3><p>Work out a late fee from your own agreed terms, and generate a polite-but-firm payment reminder for any stage.</p></a>
-    <a class="tool-link" href="#invoice"><span>◷</span><h3>Invoice payment terms</h3><p>Now built into the Invoice Generator: pick Due on receipt, Net 7–60 or custom days and the due date is worked out for you.</p></a>
+    <a class="tool-link" href="#rate"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><h3>Freelance Rate Calculator</h3><p>Turn a target income into an hourly &amp; day rate that covers time off, tax and costs.</p></a>
+    <a class="tool-link" href="#invoice"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-11z"/><path d="M14 2.5v6h6"/><path d="M8.5 13h7M8.5 17h4.5"/></svg></span><h3>Invoice Generator</h3><p>Build a tidy invoice with line items, tax and totals — then download it to send.</p></a>
+    <a class="tool-link" href="#salary"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13"/><path d="M13.5 3.5 17 7l-3.5 3.5"/><path d="M20 17H7"/><path d="M10.5 13.5 7 17l3.5 3.5"/></svg></span><h3>Salary ↔ Hourly</h3><p>Compare a job offer with freelance work on a like-for-like hourly basis.</p></a>
+    <a class="tool-link" href="#margin"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span><h3>Profit Margin Calculator</h3><p>Margin, markup and the selling price you need for a target margin.</p></a>
+    <a class="tool-link" href="#emi"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 3.5 20.5 11"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span><h3>Loan / EMI Calculator</h3><p>Monthly payment, total interest and total cost for any loan.</p></a>
+    <a class="tool-link" href="#compound"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17.5 9 12l3.5 3.5L20 8"/><path d="M14.5 8H20v5.5"/></svg></span><h3>Compound Interest</h3><p>See how regular contributions grow, year by year.</p></a>
+    <a class="tool-link" href="#getpaid"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><h3>Get Paid Kit — New</h3><p>Work out a late fee from your own agreed terms, and generate a polite-but-firm payment reminder for any stage.</p></a>
+    <a class="tool-link" href="#invoice"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/><path d="M7.5 14.5h3M13.5 14.5h3"/></svg></span><h3>Invoice payment terms</h3><p>Now built into the Invoice Generator: pick Due on receipt, Net 7–60 or custom days and the due date is worked out for you.</p></a>
   </div>
 
   <!-- RATE -->
@@ -135,7 +165,7 @@ textarea{resize:vertical}
     <div class="cols">
       <div>
         <div class="field"><label for="r-income">Target take-home income / year</label><input id="r-income" type="number" value="60000" min="0" step="500"></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="cols2">
           <div class="field"><label for="r-currency">Currency</label><select id="r-currency"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div>
           <div class="field"><label for="r-expenses">Business expenses / month</label><input id="r-expenses" type="number" value="250" min="0"></div>
           <div class="field"><label for="r-weeks-off">Weeks off per year</label><input id="r-weeks-off" type="number" value="5" min="0" max="30"></div>
@@ -158,7 +188,7 @@ textarea{resize:vertical}
     <p class="sub">Fill in your details, add line items, then download the invoice file to send to your client. Your details are never uploaded.</p>
     <div class="cols no-print">
       <div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="cols2">
           <div class="field"><label for="i-from">Your name / business</label><input id="i-from" value="Alex Studio" oninput="renderInvoice()"></div>
           <div class="field"><label for="i-to">Client name</label><input id="i-to" value="Client Company Ltd" oninput="renderInvoice()"></div>
           <div class="field"><label for="i-num">Invoice number</label><input id="i-num" value="INV-001" oninput="renderInvoice()"></div>
@@ -190,7 +220,7 @@ textarea{resize:vertical}
     <div class="cols">
       <div>
         <div class="field"><label for="lf-amount">Invoice amount</label><input id="lf-amount" type="number" value="1000" min="0"></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="cols2">
           <div class="field"><label for="lf-currency">Currency</label><select id="lf-currency"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div>
           <div class="field"><label for="lf-type">Late-fee type</label><select id="lf-type"><option value="flat">Flat fee</option><option value="month">% per month</option><option value="day">% per day</option></select></div>
           <div class="field"><label for="lf-due">Invoice due date</label><input id="lf-due" type="date"></div>
@@ -208,7 +238,7 @@ textarea{resize:vertical}
     <p class="sub" style="margin-bottom:14px">Pick the stage that fits, check the wording, then copy it into your email. The tone firms up by stage but stays professional throughout — no threats, and no legal claims are invented for you.</p>
     <div class="cols">
       <div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="cols2">
           <div class="field"><label for="rm-client">Client name</label><input id="rm-client" value="Client Company Ltd" oninput="genReminder()"></div>
           <div class="field"><label for="rm-from">Your name / business</label><input id="rm-from" value="Alex Studio" oninput="genReminder()"></div>
           <div class="field"><label for="rm-num">Invoice number</label><input id="rm-num" value="INV-001" oninput="genReminder()"></div>
@@ -234,7 +264,7 @@ textarea{resize:vertical}
       <div>
         <div class="field"><label for="s-mode">Convert</label><select id="s-mode"><option value="toHourly">Annual salary → hourly</option><option value="toSalary">Hourly rate → annual</option></select></div>
         <div class="field"><label for="s-amount" id="s-amount-label">Annual salary</label><input id="s-amount" type="number" value="65000" min="0"></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label for="s-hours">Hours / week</label><input id="s-hours" type="number" value="40" min="1"></div><div class="field"><label for="s-weeks">Weeks / year</label><input id="s-weeks" type="number" value="52" min="1" max="52"></div></div>
+        <div class="cols2"><div class="field"><label for="s-hours">Hours / week</label><input id="s-hours" type="number" value="40" min="1"></div><div class="field"><label for="s-weeks">Weeks / year</label><input id="s-weeks" type="number" value="52" min="1" max="52"></div></div>
         <div class="field"><label for="s-currency">Currency</label><select id="s-currency"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div>
       </div>
       <div><div class="result"><div style="font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Equivalent</div><div class="big" id="s-big">$0</div><div class="rows" id="s-rows"></div></div><div class="formula"><strong>Note:</strong> A salary often includes paid leave, pension and benefits. Freelance rates usually need to be 20–40% higher to match the same total package — use the rate calculator above to check.</div></div>
@@ -263,7 +293,7 @@ textarea{resize:vertical}
     <div class="cols">
       <div>
         <div class="field"><label for="e-principal">Loan amount</label><input id="e-principal" type="number" value="15000" min="0"></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label for="e-rate">Interest rate (% / year)</label><input id="e-rate" type="number" value="8.5" step="0.1" min="0"></div><div class="field"><label for="e-years">Term (years)</label><input id="e-years" type="number" value="4" min="0.25" step="0.25"></div></div>
+        <div class="cols2"><div class="field"><label for="e-rate">Interest rate (% / year)</label><input id="e-rate" type="number" value="8.5" step="0.1" min="0"></div><div class="field"><label for="e-years">Term (years)</label><input id="e-years" type="number" value="4" min="0.25" step="0.25"></div></div>
         <div class="field"><label for="e-currency">Currency</label><select id="e-currency"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div>
         <svg id="emi-chart" viewBox="0 0 320 28" width="100%" height="28" role="img" aria-label="Principal versus interest bar" style="border-radius:8px;overflow:hidden"><rect width="320" height="28" fill="#ddd3bd"></rect></svg><p class="hint">Bar: teal = you repay the amount borrowed · amber = interest on top.</p>
       </div>
@@ -278,7 +308,7 @@ textarea{resize:vertical}
     <div class="cols">
       <div>
         <div class="field"><label for="c-principal">Starting amount</label><input id="c-principal" type="number" value="5000" min="0"></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label for="c-monthly">Monthly contribution</label><input id="c-monthly" type="number" value="200" min="0"></div><div class="field"><label for="c-rate">Annual return (%)</label><input id="c-rate" type="number" value="7" step="0.1"></div><div class="field"><label for="c-years">Years</label><input id="c-years" type="number" value="15" min="1" max="50"></div><div class="field"><label for="c-currency">Currency</label><select id="c-currency"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div></div>
+        <div class="cols2"><div class="field"><label for="c-monthly">Monthly contribution</label><input id="c-monthly" type="number" value="200" min="0"></div><div class="field"><label for="c-rate">Annual return (%)</label><input id="c-rate" type="number" value="7" step="0.1"></div><div class="field"><label for="c-years">Years</label><input id="c-years" type="number" value="15" min="1" max="50"></div><div class="field"><label for="c-currency">Currency</label><select id="c-currency"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div></div>
         <div style="overflow:auto"><table><thead><tr><th>Year</th><th class="num">You put in</th><th class="num">Value</th></tr></thead><tbody id="c-table"></tbody></table></div>
       </div>
       <div><div class="result" role="status" aria-live="polite" aria-label="Compound interest result"><div style="font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Projected value</div><p class="big" id="c-big" style="margin:0">$0</p><div class="rows" id="c-rows"></div></div><svg id="c-chart" viewBox="0 0 340 140" width="100%" height="150" role="img" aria-label="Growth chart" style="margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px"></svg><div class="formula"><strong>Important:</strong> This is a projection using a fixed return you enter — real investments vary and can fall. It is an illustration, not a promise or financial advice.</div></div>
