@@ -17,7 +17,7 @@
 <meta name="twitter:title" content="Freelance Money Toolkit — Free Freelance Calculators">
 <meta name="twitter:description" content="Freelance rate, invoice, salary-to-hourly, margin, EMI and compound interest calculators. Free, client-side, no sign-up.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Freelance Money Toolkit","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free client-side calculators for freelancers and small businesses: freelance rate, invoice generator, salary to hourly, profit margin, loan EMI, compound interest, late fee calculator and payment reminder generator."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate my freelance rate?","acceptedAnswer":{"@type":"Answer","text":"Add your target annual income and annual business expenses, divide by what remains after your tax set-aside and profit buffer, then divide by your billable hours for the year. Example: ($60,000 + $3,000) divided by 0.7, divided by 1,175 billable hours, equals $76.60 per hour (about $77)."}},{"@type":"Question","name":"What does Net 30 mean on an invoice?","acceptedAnswer":{"@type":"Answer","text":"Net 30 means payment is due 30 calendar days after the invoice date — not 30 business days. If you issue an invoice on 26 November with Net 30 terms, the due date is 26 December. Always print the actual due date on the invoice as well as the term."}},{"@type":"Question","name":"How is a late fee on an invoice calculated?","acceptedAnswer":{"@type":"Answer","text":"It depends on the terms you agreed in advance. A percentage-per-month fee is: invoice amount × monthly rate × (days overdue ÷ 30). Example: $1,000 at 1.5% per month for 30 days equals a $15.00 fee. A flat fee is simply the agreed amount — for example $25 — added to the balance. Only charge a fee that was agreed in your contract or invoice terms beforehand."}},{"@type":"Question","name":"What hourly rate matches a $60,000 salary?","acceptedAnswer":{"@type":"Answer","text":"$60,000 divided by 2,080 working hours is $28.85 an hour — but that is the naive figure. A salary includes paid leave and benefits a freelancer must fund themselves, so the honest match is 20–40% higher, roughly $36–$43 an hour, and your sustainable freelance floor may be higher still."}},{"@type":"Question","name":"Is the Freelance Money Toolkit free, and is my data collected?","acceptedAnswer":{"@type":"Answer","text":"Yes, every tool is free with no sign-up. All calculations run locally in your browser — the numbers and text you type are not collected, stored on a server, or tracked by this page."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate my freelance rate?","acceptedAnswer":{"@type":"Answer","text":"Add your target annual income and annual business expenses, divide by what remains after your tax set-aside and profit buffer, then divide by your billable hours for the year. Example: ($60,000 + $3,000) divided by 0.7, divided by 1,175 billable hours, equals $76.60 per hour (about $77)."}},{"@type":"Question","name":"What does Net 30 mean on an invoice?","acceptedAnswer":{"@type":"Answer","text":"Net 30 means payment is due 30 calendar days after the invoice date — not 30 business days. If you issue an invoice on 26 November with Net 30 terms, the due date is 26 December. Always print the actual due date on the invoice as well as the term."}},{"@type":"Question","name":"How is a late fee on an invoice calculated?","acceptedAnswer":{"@type":"Answer","text":"It depends on the terms you agreed in advance. A percentage-per-month fee is: invoice amount × monthly rate × (days overdue ÷ 30). Example: $1,000 at 1.5% per month for 30 days equals a $15.00 fee. A flat fee is simply the agreed amount — for example $25 — added to the balance. Only charge a fee that was agreed in your contract or invoice terms beforehand."}},{"@type":"Question","name":"What hourly rate matches a $60,000 salary?","acceptedAnswer":{"@type":"Answer","text":"$60,000 divided by 2,080 working hours is $28.85 an hour — but that is the naive figure. A salary includes paid leave and benefits a freelancer must fund themselves, so the honest match is 20–40% higher, roughly $36–$43 an hour, and your sustainable freelance floor may be higher still."}},{"@type":"Question","name":"Is the Freelance Money Toolkit free, and is my data collected?","acceptedAnswer":{"@type":"Answer","text":"Yes, every tool is free with no sign-up. All calculations run locally in your browser — the numbers and text you type are not collected, stored on a server, or tracked by this page."}},{"@type":"Question","name":"How do I work out an invoice due date?","acceptedAnswer":{"@type":"Answer","text":"Add the Net number of calendar days to the invoice (issue) date — the issue date is day 0. Example: an invoice dated 15 November 2026 on Net 30 is due 15 December 2026, and on Net 14 it is due 29 November 2026. Due on receipt means payment is due the same day the invoice is issued."}}]}</script>
 <style>
 :root{
   color-scheme:light;
@@ -203,7 +203,7 @@ textarea{resize:vertical}
         </div>
         <div id="items"></div>
         <div class="btnrow"><button class="btn secondary" onclick="addItem()">+ Add line item</button><button class="btn" onclick="downloadInvoice()">Download invoice (.html)</button></div>
-        <p class="hint">Tip: open the downloaded file in any browser and use its Print → Save as PDF option for a PDF you can email to your client.</p>
+        <p class="hint">Tip: open the downloaded file in any browser and use its Print → Save as PDF option for a PDF you can email to your client. Not sure when payment falls due? <a href="#guide-invoice-due-date">Read Guide 5: invoice due dates</a>.</p>
       </div>
       <div><div class="invoice" id="invoice-preview"></div></div>
     </div>
@@ -318,12 +318,13 @@ textarea{resize:vertical}
   <!-- GUIDES -->
   <section class="tool" id="guides">
     <span class="tag">Guides</span><h2>Guides: pricing, payment terms &amp; getting paid</h2>
-    <p class="sub">Four short, practical guides that explain the thinking behind the tools above — each one ends with the calculator that does the maths for you.</p>
+    <p class="sub">Five short, practical guides that explain the thinking behind the tools above — each one ends with the calculator that does the maths for you.</p>
     <div class="start-grid">
       <a class="start-card" href="#guide-freelance-rate"><span>Guide 1 · Pricing</span><h3>How to calculate your freelance rate</h3><p>The formula, a worked example with real numbers, and why dividing a salary by 2,080 undercharges you.</p><b>Read the guide →</b></a>
       <a class="start-card" href="#guide-payment-terms"><span>Guide 2 · Billing</span><h3>Invoice payment terms explained</h3><p>What Net 7, Net 14, Net 30 and due-on-receipt actually mean, in calendar days, with dated examples.</p><b>Read the guide →</b></a>
       <a class="start-card" href="#guide-late-fees"><span>Guide 3 · Getting paid</span><h3>Late fees &amp; reminder emails</h3><p>How to work out a late fee from terms you agreed — and the reminder emails to send before you charge one.</p><b>Read the guide →</b></a>
       <a class="start-card" href="#guide-salary"><span>Guide 4 · Compare offers</span><h3>Salary vs freelance: what rate matches the job?</h3><p>Why dividing a salary by 2,080 undercharges you — and the two adjustments that give an honest hourly match.</p><b>Read the guide →</b></a>
+      <a class="start-card" href="#guide-invoice-due-date"><span>Guide 5 · Billing</span><h3>Invoice due date: when is a payment due?</h3><p>How to work out the exact due date from the invoice date — in calendar days, with dated examples and weekend pitfalls.</p><b>Read the guide →</b></a>
     </div>
   </section>
 
@@ -436,6 +437,32 @@ textarea{resize:vertical}
     </div>
   </section>
 
+  <section class="tool" id="guide-invoice-due-date">
+    <span class="tag">Guide 5 — Billing</span><h2>Invoice due date: how to work out when a payment is due</h2>
+    <div class="guide-body">
+      <p>A payment term like “Net 30” is not a date — it is a count of days. The due date is the one your client actually has to hit, and working it out wrong by even a day can mean chasing a payment that is not yet late, or letting a late one slide. The calculation itself is simple; the mistakes come from counting the wrong day, or counting business days when the term means calendar days.</p>
+      <h3>The method: add calendar days to the issue date</h3>
+      <ol>
+        <li><strong>Start from the invoice (issue) date</strong> — the date on the invoice, not the date the work finished or the date the client opened it.</li>
+        <li><strong>Add the Net number as calendar days.</strong> Net 30 means 30 calendar days after the issue date — weekends and public holidays count, because the term counts days, not working days.</li>
+        <li><strong>Count the issue date as day 0.</strong> Day 1 is the day after the invoice is issued. So an invoice dated 15 November on Net 30 is due on 15 December — not 14 December.</li>
+        <li><strong>Write the actual due date on the invoice</strong> next to the term, for example “Net 30 — due 15 December 2026”. A printed date leaves nothing for the client to work out or get wrong.</li>
+      </ol>
+      <div class="example">
+        <p><strong>Worked example — an invoice issued on 15 November 2026:</strong></p>
+        <p class="mono">Due on receipt → due 15 November 2026 (the same day)</p>
+        <p class="mono">Net 7 → 22 November 2026 · Net 14 → 29 November 2026</p>
+        <p class="mono">Net 30 → 15 December 2026 · Net 60 → 14 January 2027</p>
+        <p class="mono">Custom 21 days → 6 December 2026</p>
+      </div>
+      <h3>When the due date lands on a weekend or a holiday</h3>
+      <p>The due date is still that day — calendar days do not skip weekends. In the example above, 15 November 2026 is a Sunday, so Net 7, Net 14 and a custom 21 days all land on Sundays too. But a client paying by bank transfer may not be able to pay until the next working day, so a due date of Sunday 29 November 2026 may in practice be paid on Monday 30 November. That is not a late payment unless your agreement says otherwise. If it matters to you, agree in advance what happens when a due date falls on a non-working day — for example that payment is due on the next working day — and write it in your terms. Never silently move a printed due date after the invoice has gone out.</p>
+      <h3>Check the date before you send the invoice</h3>
+      <p>Month ends and year ends are where counting goes wrong: Net 30 from 15 November crosses into December, and Net 60 from 15 November crosses into the next year. Do the addition, then check it backwards — count back from the due date to the issue date and make sure you land on the same number of days. The invoice generator on this page does the arithmetic for you: pick Due on receipt, Net 7, 14, 30 or 60, or your own number of days, and it works the due date out from the issue date and prints both. If the printed date does not match your agreement — for example you agreed a specific date with the client — you can still adjust the due date directly before you download the invoice.</p>
+      <div class="guide-cta"><p><strong>Put the date on your next invoice:</strong> the <a href="#invoice">Invoice Generator</a> works the due date out from your payment terms and prints it for you. If you are choosing which term to offer, read <a href="#guide-payment-terms">Guide 2: invoice payment terms explained</a> — and if a payment does go past its due date, <a href="#guide-late-fees">Guide 3 covers late fees and reminder emails</a>.</p></div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="tool" id="faq">
     <span class="tag">Common questions</span><h2>Frequently asked questions</h2>
@@ -444,6 +471,7 @@ textarea{resize:vertical}
     <div class="faq-item"><h3>How is a late fee on an invoice calculated?</h3><p>It depends on the terms you agreed in advance. A percentage-per-month fee is: invoice amount × monthly rate × (days overdue ÷ 30). Example: $1,000 at 1.5% per month for 30 days equals a $15.00 fee. A flat fee is simply the agreed amount — for example $25 — added to the balance. Only charge a fee that was agreed in your contract or invoice terms beforehand. <a href="#guide-late-fees">Read the late fee guide</a>.</p></div>
     <div class="faq-item"><h3>What hourly rate matches a $60,000 salary?</h3><p>$60,000 divided by 2,080 working hours is $28.85 an hour — but that is the naive figure. A salary includes paid leave and benefits a freelancer must fund themselves, so the honest match is 20–40% higher, roughly $36–$43 an hour, and your sustainable freelance floor may be higher still. <a href="#guide-salary">Read the salary vs freelance guide</a>.</p></div>
     <div class="faq-item"><h3>Is the Freelance Money Toolkit free, and is my data collected?</h3><p>Yes, every tool is free with no sign-up. All calculations run locally in your browser — the numbers and text you type are not collected, stored on a server, or tracked by this page. See the <a href="#privacy">Privacy section</a> for the full statement.</p></div>
+    <div class="faq-item"><h3>How do I work out an invoice due date?</h3><p>Add the Net number of calendar days to the invoice (issue) date — the issue date is day 0, not day 1. Example: an invoice dated 15 November 2026 on Net 30 is due 15 December 2026, and on Net 14 it is due 29 November 2026. Due on receipt means payment is due the same day the invoice is issued. Always print the actual due date on the invoice as well as the term. <a href="#guide-invoice-due-date">Read the invoice due date guide</a> or <a href="#invoice">use the invoice generator</a>.</p></div>
   </section>
 
   <section class="tool">
