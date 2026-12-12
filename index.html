@@ -177,16 +177,16 @@ textarea{resize:vertical}
     <p class="sub">Enter what you want to take home. We add your business costs, remove holidays and non-billable time, then account for tax and a profit buffer — so the rate actually sustains you.</p>
     <div class="cols">
       <div>
-        <div class="field"><label for="r-income">Target take-home income / year</label><input id="r-income" type="number" value="60000" min="0" step="500"></div>
+        <div class="field"><label for="r-income">Target take-home income / year</label><input id="r-income" type="number" inputmode="decimal" value="60000" min="0" step="500"></div>
         <div class="cols2">
           <div class="field"><label for="r-currency">Currency</label><select id="r-currency"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div>
-          <div class="field"><label for="r-expenses">Business expenses / month</label><input id="r-expenses" type="number" value="250" min="0"></div>
-          <div class="field"><label for="r-weeks-off">Weeks off per year</label><input id="r-weeks-off" type="number" value="5" min="0" max="30"></div>
-          <div class="field"><label for="r-hours">Billable hours / week</label><input id="r-hours" type="number" value="25" min="1" max="60"><div class="hint">Only client-billable hours — not admin, marketing or emails.</div></div>
-          <div class="field"><label for="r-tax">Estimated tax (%)</label><input id="r-tax" type="number" value="20" min="0" max="60"></div>
-          <div class="field"><label for="r-margin">Profit / savings buffer (%)</label><input id="r-margin" type="number" value="10" min="0" max="50"></div>
+          <div class="field"><label for="r-expenses">Business expenses / month</label><input id="r-expenses" type="number" inputmode="decimal" value="250" min="0"></div>
+          <div class="field"><label for="r-weeks-off">Weeks off per year</label><input id="r-weeks-off" type="number" inputmode="decimal" value="5" min="0" max="30"></div>
+          <div class="field"><label for="r-hours">Billable hours / week</label><input id="r-hours" type="number" inputmode="decimal" value="25" min="1" max="60"><div class="hint">Only client-billable hours — not admin, marketing or emails.</div></div>
+          <div class="field"><label for="r-tax">Estimated tax (%)</label><input id="r-tax" type="number" inputmode="decimal" value="20" min="0" max="60"></div>
+          <div class="field"><label for="r-margin">Profit / savings buffer (%)</label><input id="r-margin" type="number" inputmode="decimal" value="10" min="0" max="50"></div>
         </div>
-        <div class="field"><label for="r-project-hours">Optional: quote a project — estimated hours</label><input id="r-project-hours" type="number" value="20" min="0"></div>
+        <div class="field"><label for="r-project-hours">Optional: quote a project — estimated hours</label><input id="r-project-hours" type="number" inputmode="decimal" value="20" min="0"></div>
       </div>
       <div>
         <div class="result"><div style="font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Your sustainable rate</div><div class="big" id="r-rate">$0 / hr</div><div class="rows" id="r-rows"></div></div>
@@ -209,10 +209,10 @@ textarea{resize:vertical}
           <div class="field"><label for="i-date">Issue date</label><input id="i-date" type="date" oninput="applyTerms()"></div>
           <div class="field"><label for="i-due">Due date</label><input id="i-due" type="date" oninput="renderInvoice()"><div class="hint">Set automatically from the payment terms below — you can still adjust it directly.</div></div>
           <div class="field"><label for="i-terms">Payment terms</label><select id="i-terms" onchange="applyTerms()"><option value="receipt">Due on receipt</option><option value="7">Net 7</option><option value="14" selected>Net 14</option><option value="30">Net 30</option><option value="60">Net 60</option><option value="custom">Custom days…</option></select></div>
-          <div class="field"><label for="i-terms-days">Custom days (if chosen)</label><input id="i-terms-days" type="number" value="21" min="0" max="365" disabled oninput="applyTerms()"></div>
+          <div class="field"><label for="i-terms-days">Custom days (if chosen)</label><input id="i-terms-days" type="number" inputmode="decimal" value="21" min="0" max="365" disabled oninput="applyTerms()"></div>
           <div class="field" style="grid-column:1/-1"><label for="i-latefee">Late-fee terms line (optional, editable)</label><textarea id="i-latefee" rows="3" oninput="renderInvoice()">Payment terms as above. A late fee may apply to overdue balances, as set out in our agreed contract terms.</textarea><div class="hint">Shown on the invoice exactly as written. Only include a late fee here if your contract or agreed terms actually provide for one.</div></div>
-          <div class="field"><label for="i-tax">Tax / VAT (%)</label><input id="i-tax" type="number" value="0" min="0" oninput="renderInvoice()"></div>
-          <div class="field"><label for="i-disc">Discount (%)</label><input id="i-disc" type="number" value="0" min="0" oninput="renderInvoice()"></div>
+          <div class="field"><label for="i-tax">Tax / VAT (%)</label><input id="i-tax" type="number" inputmode="decimal" value="0" min="0" oninput="renderInvoice()"></div>
+          <div class="field"><label for="i-disc">Discount (%)</label><input id="i-disc" type="number" inputmode="decimal" value="0" min="0" oninput="renderInvoice()"></div>
         </div>
         <div id="items"></div>
         <div class="btnrow"><button class="btn secondary" onclick="addItem()">+ Add line item</button><button class="btn" onclick="downloadInvoice()">Download invoice (.html)</button></div>
@@ -232,14 +232,14 @@ textarea{resize:vertical}
     <p class="sub" style="margin-bottom:14px">Enter the fee basis from your own contract or the payment terms on your invoice — for example a flat fee, or a percentage per month or per day.</p>
     <div class="cols">
       <div>
-        <div class="field"><label for="lf-amount">Invoice amount</label><input id="lf-amount" type="number" value="1000" min="0"></div>
+        <div class="field"><label for="lf-amount">Invoice amount</label><input id="lf-amount" type="number" inputmode="decimal" value="1000" min="0"></div>
         <div class="cols2">
           <div class="field"><label for="lf-currency">Currency</label><select id="lf-currency"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div>
           <div class="field"><label for="lf-type">Late-fee type</label><select id="lf-type"><option value="flat">Flat fee</option><option value="month">% per month</option><option value="day">% per day</option></select></div>
           <div class="field"><label for="lf-due">Invoice due date</label><input id="lf-due" type="date"></div>
           <div class="field"><label for="lf-paid">Date paid (or today)</label><input id="lf-paid" type="date"></div>
         </div>
-        <div class="field"><label for="lf-rate" id="lf-rate-label">Fee amount (from your agreed terms)</label><input id="lf-rate" type="number" min="0" step="0.01" placeholder="Enter the fee from your own agreed terms"><div class="hint" id="lf-rate-hint">This field is blank on purpose — enter the fee from your own agreed terms, e.g. enter 25 for a $25 flat fee, or 1.5 if your terms say 1.5% per month. There is no standard rate.</div></div>
+        <div class="field"><label for="lf-rate" id="lf-rate-label">Fee amount (from your agreed terms)</label><input id="lf-rate" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Enter the fee from your own agreed terms"><div class="hint" id="lf-rate-hint">This field is blank on purpose — enter the fee from your own agreed terms, e.g. enter 25 for a $25 flat fee, or 1.5 if your terms say 1.5% per month. There is no standard rate.</div></div>
       </div>
       <div>
         <div class="result"><div style="font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Total now due</div><div class="big" id="lf-big">$0</div><div class="rows" id="lf-rows"></div></div>
@@ -256,7 +256,7 @@ textarea{resize:vertical}
           <div class="field"><label for="rm-from">Your name / business</label><input id="rm-from" value="Alex Studio" oninput="genReminder()"></div>
           <div class="field"><label for="rm-num">Invoice number</label><input id="rm-num" value="INV-001" oninput="genReminder()"></div>
           <div class="field"><label for="rm-currency">Currency</label><select id="rm-currency" onchange="genReminder()"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div>
-          <div class="field"><label for="rm-amount">Amount due</label><input id="rm-amount" type="number" value="1455" min="0" oninput="genReminder()"></div>
+          <div class="field"><label for="rm-amount">Amount due</label><input id="rm-amount" type="number" inputmode="decimal" value="1455" min="0" oninput="genReminder()"></div>
           <div class="field"><label for="rm-due">Invoice due date</label><input id="rm-due" type="date" oninput="genReminder()"></div>
         </div>
         <div class="field"><label for="rm-stage">Reminder stage</label><select id="rm-stage" onchange="genReminder()"><option value="before">Friendly — before / on the due date</option><option value="week1">1 week overdue</option><option value="week2">2 weeks overdue</option><option value="final">Final notice</option></select></div>
@@ -276,8 +276,8 @@ textarea{resize:vertical}
     <div class="cols">
       <div>
         <div class="field"><label for="s-mode">Convert</label><select id="s-mode"><option value="toHourly">Annual salary → hourly</option><option value="toSalary">Hourly rate → annual</option></select></div>
-        <div class="field"><label for="s-amount" id="s-amount-label">Annual salary</label><input id="s-amount" type="number" value="65000" min="0"></div>
-        <div class="cols2"><div class="field"><label for="s-hours">Hours / week</label><input id="s-hours" type="number" value="40" min="1"></div><div class="field"><label for="s-weeks">Weeks / year</label><input id="s-weeks" type="number" value="52" min="1" max="52"></div></div>
+        <div class="field"><label for="s-amount" id="s-amount-label">Annual salary</label><input id="s-amount" type="number" inputmode="decimal" value="65000" min="0"></div>
+        <div class="cols2"><div class="field"><label for="s-hours">Hours / week</label><input id="s-hours" type="number" inputmode="decimal" value="40" min="1"></div><div class="field"><label for="s-weeks">Weeks / year</label><input id="s-weeks" type="number" inputmode="decimal" value="52" min="1" max="52"></div></div>
         <div class="field"><label for="s-currency">Currency</label><select id="s-currency"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div>
       </div>
       <div><div class="result"><div style="font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Equivalent</div><div class="big" id="s-big">$0</div><div class="rows" id="s-rows"></div></div><div class="formula"><strong>Note:</strong> A salary often includes paid leave, pension and benefits. Freelance rates usually need to be 20–40% higher to match the same total package — use the rate calculator above to check. <a href="#guide-salary">Read Guide 4: what hourly rate matches your job offer</a>.</div></div>
@@ -290,9 +290,9 @@ textarea{resize:vertical}
     <p class="sub">Margin and markup are not the same thing. This shows both — plus the price you need to hit a target margin.</p>
     <div class="cols">
       <div>
-        <div class="field"><label for="m-cost">Cost to deliver (per unit / project)</label><input id="m-cost" type="number" value="400" min="0"></div>
-        <div class="field"><label for="m-revenue">Selling price / revenue</label><input id="m-revenue" type="number" value="650" min="0"></div>
-        <div class="field"><label for="m-target">Target margin for price check (%)</label><input id="m-target" type="number" value="40" min="0" max="95"></div>
+        <div class="field"><label for="m-cost">Cost to deliver (per unit / project)</label><input id="m-cost" type="number" inputmode="decimal" value="400" min="0"></div>
+        <div class="field"><label for="m-revenue">Selling price / revenue</label><input id="m-revenue" type="number" inputmode="decimal" value="650" min="0"></div>
+        <div class="field"><label for="m-target">Target margin for price check (%)</label><input id="m-target" type="number" inputmode="decimal" value="40" min="0" max="95"></div>
         <div class="field"><label for="m-currency">Currency</label><select id="m-currency"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div>
       </div>
       <div><div class="result"><div style="font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Gross margin</div><div class="big" id="m-big">0%</div><div class="rows" id="m-rows"></div></div><div class="formula"><strong>Formulas:</strong> Margin = (Revenue − Cost) ÷ Revenue. Markup = (Revenue − Cost) ÷ Cost. Price for target margin = Cost ÷ (1 − target%). <a href="#guide-margin-vs-markup">Read Guide 7: margin vs markup — which one to use when you price your work</a>.</div></div>
@@ -305,8 +305,8 @@ textarea{resize:vertical}
     <p class="sub">See the real cost of a loan before you sign — monthly payment, total interest, and how much of your money goes to the lender.</p>
     <div class="cols">
       <div>
-        <div class="field"><label for="e-principal">Loan amount</label><input id="e-principal" type="number" value="15000" min="0"></div>
-        <div class="cols2"><div class="field"><label for="e-rate">Interest rate (% / year)</label><input id="e-rate" type="number" value="8.5" step="0.1" min="0"></div><div class="field"><label for="e-years">Term (years)</label><input id="e-years" type="number" value="4" min="0.25" step="0.25"></div></div>
+        <div class="field"><label for="e-principal">Loan amount</label><input id="e-principal" type="number" inputmode="decimal" value="15000" min="0"></div>
+        <div class="cols2"><div class="field"><label for="e-rate">Interest rate (% / year)</label><input id="e-rate" type="number" inputmode="decimal" value="8.5" step="0.1" min="0"></div><div class="field"><label for="e-years">Term (years)</label><input id="e-years" type="number" inputmode="decimal" value="4" min="0.25" step="0.25"></div></div>
         <div class="field"><label for="e-currency">Currency</label><select id="e-currency"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div>
         <svg id="emi-chart" viewBox="0 0 320 28" width="100%" height="28" role="img" aria-label="Principal versus interest bar" style="border-radius:8px;overflow:hidden"><rect width="320" height="28" fill="#ddd3bd"></rect></svg><p class="hint">Bar: teal = you repay the amount borrowed · amber = interest on top.</p>
       </div>
@@ -320,8 +320,8 @@ textarea{resize:vertical}
     <p class="sub">What regular saving actually becomes over time — with your contributions separated from growth, so the picture stays honest.</p>
     <div class="cols">
       <div>
-        <div class="field"><label for="c-principal">Starting amount</label><input id="c-principal" type="number" value="5000" min="0"></div>
-        <div class="cols2"><div class="field"><label for="c-monthly">Monthly contribution</label><input id="c-monthly" type="number" value="200" min="0"></div><div class="field"><label for="c-rate">Annual return (%)</label><input id="c-rate" type="number" value="7" step="0.1"></div><div class="field"><label for="c-years">Years</label><input id="c-years" type="number" value="15" min="1" max="50"></div><div class="field"><label for="c-currency">Currency</label><select id="c-currency"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div></div>
+        <div class="field"><label for="c-principal">Starting amount</label><input id="c-principal" type="number" inputmode="decimal" value="5000" min="0"></div>
+        <div class="cols2"><div class="field"><label for="c-monthly">Monthly contribution</label><input id="c-monthly" type="number" inputmode="decimal" value="200" min="0"></div><div class="field"><label for="c-rate">Annual return (%)</label><input id="c-rate" type="number" inputmode="decimal" value="7" step="0.1"></div><div class="field"><label for="c-years">Years</label><input id="c-years" type="number" inputmode="decimal" value="15" min="1" max="50"></div><div class="field"><label for="c-currency">Currency</label><select id="c-currency"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="INR">₹ INR</option></select></div></div>
         <div style="overflow:auto"><table><thead><tr><th>Year</th><th class="num">You put in</th><th class="num">Value</th></tr></thead><tbody id="c-table"></tbody></table></div>
       </div>
       <div><div class="result" role="status" aria-live="polite" aria-label="Compound interest result"><div style="font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Projected value</div><p class="big" id="c-big" style="margin:0">$0</p><div class="rows" id="c-rows"></div></div><svg id="c-chart" viewBox="0 0 340 140" width="100%" height="150" role="img" aria-label="Growth chart" style="margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px"></svg><div class="formula"><strong>Important:</strong> This is a projection using a fixed return you enter — real investments vary and can fall. It is an illustration, not a promise or financial advice.</div></div>
@@ -770,7 +770,7 @@ var itemCount=0;
 function addItem(desc, qty, rate){
   itemCount++; var id=itemCount;
   var div=document.createElement('div'); div.className='field'; div.id='item-row-'+id;
-  div.innerHTML='<label id="it-label-'+id+'">Line item '+id+'</label><div style="display:grid;grid-template-columns:2fr .6fr .9fr auto;gap:8px" role="group" aria-labelledby="it-label-'+id+'"><input placeholder="Description" aria-label="Line item '+id+' description" value="'+(desc||'Design work')+'" id="it-d-'+id+'" oninput="renderInvoice()"><input type="number" aria-label="Line item '+id+' quantity" value="'+(qty||1)+'" min="0" placeholder="Qty" id="it-q-'+id+'" oninput="renderInvoice()"><input type="number" aria-label="Line item '+id+' rate" value="'+(rate||500)+'" min="0" placeholder="Rate" id="it-r-'+id+'" oninput="renderInvoice()"><button class="btn secondary" style="min-height:44px" onclick="removeItem('+id+')" aria-label="Remove line item '+id+'">✕</button></div>';
+  div.innerHTML='<label id="it-label-'+id+'">Line item '+id+'</label><div style="display:grid;grid-template-columns:2fr .6fr .9fr auto;gap:8px" role="group" aria-labelledby="it-label-'+id+'"><input placeholder="Description" aria-label="Line item '+id+' description" value="'+(desc||'Design work')+'" id="it-d-'+id+'" oninput="renderInvoice()"><input type="number" inputmode="decimal" aria-label="Line item '+id+' quantity" value="'+(qty||1)+'" min="0" placeholder="Qty" id="it-q-'+id+'" oninput="renderInvoice()"><input type="number" inputmode="decimal" aria-label="Line item '+id+' rate" value="'+(rate||500)+'" min="0" placeholder="Rate" id="it-r-'+id+'" oninput="renderInvoice()"><button class="btn secondary" style="min-height:44px" onclick="removeItem('+id+')" aria-label="Remove line item '+id+'">✕</button></div>';
   document.getElementById('items').appendChild(div); renderInvoice();
 }
 function removeItem(id){ var el=document.getElementById('item-row-'+id); if(el) el.remove(); renderInvoice(); }
@@ -876,6 +876,6 @@ function copyReminder(){
 })();
 </script>
 
-<section style="max-width:900px;margin:24px auto;padding:16px 20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;font-family:inherit"><h2 style="margin:0 0 8px;font-size:1.05rem">More free calculators</h2><p style="margin:0;line-height:1.9"><a href="https://activemuse5.github.io/">Activemuse5 Tools</a> · <a href="https://activemuse5.github.io/home-diy-calculators/">Home DIY Calculators</a> · <a href="https://activemuse5.github.io/pet-care-calculators/">Pet Care Calculators</a> · <a href="https://activemuse5.github.io/freight-ltl-calculators/">Freight / LTL Calculators</a> · <a href="https://activemuse5.github.io/fitness-calculators/">Fitness Calculators</a> · <a href="https://activemuse5.github.io/gpa-grade-calculators/">GPA & Grade Calculators</a> · <a href="https://activemuse5.github.io/date-time-calculators/">Date & Time Calculators</a> · <a href="https://activemuse5.github.io/tip-bill-calculators/">Tip & Bill Calculators</a> · <a href="https://activemuse5.github.io/roofing-calculators/">Roofing Calculators</a> · <a href="https://activemuse5.github.io/paycheck-calculators/">Paycheck Calculators</a> · <a href="https://activemuse5.github.io/electricity-energy-calculators/">Electricity &amp; Energy Calculators</a> · <a href="https://activemuse5.github.io/sales-tax-calculators/">Sales Tax Calculators</a> · <a href="https://activemuse5.github.io/pallet-calculators/">Pallet Calculators</a> · <a href="https://activemuse5.github.io/cbm-container-calculators/">CBM &amp; Container Calculators</a> · <a href="https://activemuse5.github.io/shipping-cost-transit-calculators/">Shipping Cost &amp; Transit Time Calculators</a> · <a href="https://activemuse5.github.io/water-usage-bill-calculators/">Water Usage &amp; Bill Calculators</a> · <a href="https://activemuse5.github.io/gas-heating-bill-calculators/">Gas &amp; Heating Bill Calculators</a></p></section>
+<section style="max-width:900px;margin:24px auto;padding:16px 20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;font-family:inherit"><h2 style="margin:0 0 8px;font-size:1.05rem">More free calculators</h2><p style="margin:0;line-height:1.9"><a href="https://activemuse5.github.io/">Activemuse5 Tools</a> · <a href="https://activemuse5.github.io/home-diy-calculators/">Home DIY Calculators</a> · <a href="https://activemuse5.github.io/pet-care-calculators/">Pet Care Calculators</a> · <a href="https://activemuse5.github.io/freight-ltl-calculators/">Freight / LTL Calculators</a> · <a href="https://activemuse5.github.io/fitness-calculators/">Fitness Calculators</a> · <a href="https://activemuse5.github.io/gpa-grade-calculators/">GPA & Grade Calculators</a> · <a href="https://activemuse5.github.io/date-time-calculators/">Date & Time Calculators</a> · <a href="https://activemuse5.github.io/tip-bill-calculators/">Tip & Bill Calculators</a> · <a href="https://activemuse5.github.io/roofing-calculators/">Roofing Calculators</a> · <a href="https://activemuse5.github.io/paycheck-calculators/">Paycheck Calculators</a> · <a href="https://activemuse5.github.io/electricity-energy-calculators/">Electricity &amp; Energy Calculators</a> · <a href="https://activemuse5.github.io/sales-tax-calculators/">Sales Tax Calculators</a> · <a href="https://activemuse5.github.io/pallet-calculators/">Pallet Calculators</a> · <a href="https://activemuse5.github.io/cbm-container-calculators/">CBM &amp; Container Calculators</a> · <a href="https://activemuse5.github.io/shipping-cost-transit-calculators/">Shipping Cost &amp; Transit Time Calculators</a> · <a href="https://activemuse5.github.io/water-usage-bill-calculators/">Water Usage &amp; Bill Calculators</a> · <a href="https://activemuse5.github.io/gas-heating-bill-calculators/">Gas &amp; Heating Bill Calculators</a> · <a href="https://activemuse5.github.io/fuel-cost-mileage-calculators/">Fuel Cost &amp; Mileage Calculators</a></p></section>
 </body>
 </html>
